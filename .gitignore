@@ -1,0 +1,47 @@
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# --- secrets & environment ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- governed data: audio and corpora never live in git (see docs/09) ---
+data/audio/
+data/raw/
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# --- python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- node ---
+node_modules/
+
+# --- large model artifacts (registries and experiment metadata DO belong in git) ---
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+
+# --- local experiment stores ---
+mlruns/
+mlartifacts/
+
+# --- office temp files ---
+~$*
