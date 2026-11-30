@@ -284,6 +284,12 @@ collection could be slower than planned (mitigated by contributor workflow, doc 
 - S38. HF XLS-R/wav2vec2 fine-tuning documentation (53-language recipes) — https://github.com/huggingface/blog/blob/main/fine-tune-xlsr-wav2vec2.md
 - S39. OpenAI Whisper repository (MIT license) — https://github.com/openai/whisper
 
+**Oral heritage, philosophy, and cultural foundations**
+- S40. UNESCO Intangible Cultural Heritage — Malagasy Kabary, the Malagasy oratorical art (inscribed 2021, file No. 01741; Decision 16.COM 8.B.21) — https://ich.unesco.org/en/RL/malagasy-kabary-the-malagasy-oratorical-art-01741
+- S41. UNESCO Intangible Cultural Heritage — Madagascar state page (four inscribed elements: Woodcrafting knowledge of the Zafimaniry 2008, Malagasy Kabary 2021, Hiragasy performing art of the Central Highlands 2023, Tsapiky rhythm and musical style of the South-West 2025) — https://ich.unesco.org/en/state/madagascar-MG
+- S42. Rakibolana sy Rakipahalalana malagasy (`tenymalagasy.org` / `malagasyword.org`) — Ohabolana corpus on *teny* (e.g., *"Ny teny toy ny atody, ka raha foy manana elatra"*; *"Anaran'ahitra no misy tsy hita fototra; fa ny teny tsy mba misy anoano"*; *"Atsipy ny tady eny an-tandroky ny omby; atsipy ny teny any am-pon'ny manam-panahy"*; *"Ny teny ifamaliana mahatsara fihavanana"*) and Georges Andriamanantena (Rado), address *Ny Teny Malagasy* at the Akademia Malagasy, Tsimbazaza, 25 June 1994 — https://tenymalagasy.org/bins/ohabolana/teny ; https://malagasyword.org/bins/teny2/Ny%20Teny%20Malagasy
+- S43. Woodling, C. (2022), "The Malagasy Ideal of Fihavanana and Western Ethics", *Comparative Philosophy* 13(2):94–110; Kneitz, P. (2022), "Negotiating Modernity by Concepts of Relatedness: Towards the Construction of Malagasy Solidarity (*Fihavanana Gasy*)", *Journal of Southern African Studies* 48(4); Aliderson, F. (2019), traditional ritual discourse (4-part *kabary* structure, *hasina*, and *fihavanana*) — https://doi.org/10.31979/2151-6014(2022).130211 ; https://univ-reunion.hal.science/hal-02344093v1/file/ALIZES24-Aliderson.pdf
+
 ---
 
 ## 10. Open Questions for Phase 0

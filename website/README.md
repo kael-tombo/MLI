@@ -21,15 +21,16 @@ website/
 
 | Sheet | Exhibit |
 |---|---|
-| Cover | The greeting — the trace speaks once ("Salama."), then idles; follows the pointer |
+| Cover | The greeting — `Salama.` spoken once as a signal burst, paired with the proverb *"Ny teny toy ny atody: raha foy manana elatra"* |
 | 01 | The measured zero — an audited ledger of four verified numbers, each source-linked |
-| 02 | Voices — eight future utterances, set in the dark like a libretto |
-| 03 | Rules we can audit — seven articles, with the FACT/EST/HYP/TBD vocabulary |
-| 04 | Six systems — one stack, each capability behind a contract |
-| 05 | The Speech Atlas — corpus table plus the interactive variety constellation: ping any of the sixteen varieties and the record answers with silence (that is the point) |
-| 06 | MVI-BENCH — a spec sheet: six families, each with its release gate |
-| 07 | Schedule — phases with written gates |
-| 08 | Charter & invitation — ten non-negotiables; the door is open |
+| 02 | **Ny Hasin’ny Teny (The Sacred Weight of the Word)** — six foundational cultural concepts (*Fihavanana*, *Kabary*, *Ohabolana & Hainteny*, *Hasina & Fanahy*, *Azafady / Tsiny & Tody*, *Lamba*), the four classical movements of a *kabary* mapped to agent governance, Rado's 1994 address to the Akademia Malagasy, and Madagascar's four UNESCO intangible heritage inscriptions |
+| 03 | Voices — eight future utterances across the island (Alaotra, Toamasina, Tolagnaro, Antananarivo, Fianarantsoa, Antsirabe…), set in the dark like a libretto |
+| 04 | Rules we can audit — seven articles, with the FACT/EST/HYP/TBD vocabulary |
+| 05 | Six systems — one stack, each capability behind a contract |
+| 06 | The Speech Atlas — corpus table plus the interactive variety constellation: ping any of the sixteen varieties to see its living cultural landscape and the honest record (0 open hours today) |
+| 07 | MVI-BENCH — a spec sheet: six families, each with its release gate |
+| 08 | Schedule — phases with written gates |
+| 09 | Charter & invitation — ten non-negotiables; every sheet opened by a traditional *ohabolana* |
 
 ## The living margin (desktop ≥ 1080px)
 

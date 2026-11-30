@@ -281,7 +281,7 @@
     var so = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          railSheet.textContent = en.target.getAttribute("data-sheet") + " / 08";
+          railSheet.textContent = en.target.getAttribute("data-sheet") + " / 09";
         }
       });
     }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
@@ -298,14 +298,16 @@
   Array.prototype.slice.call(document.querySelectorAll(".var")).forEach(function (b) {
     b.addEventListener("click", function () {
       var name = b.textContent.trim();
+      var region = b.getAttribute("data-region") || "";
       document.querySelectorAll(".var").forEach(function (o) {
         o.setAttribute("aria-pressed", o === b ? "true" : "false");
       });
       pinged[name] = true;
       var n = Object.keys(pinged).length;
       if (fieldNote) {
-        fieldNote.innerHTML = "<strong>" + name + "</strong> — documented in research " +
-          '<span class="tag tag--fact">FACT</span>' +
+        fieldNote.innerHTML = "<strong>" + name + "</strong>" +
+          (region ? " · " + region : "") +
+          " — documented in research " + '<span class="tag tag--fact">FACT</span>' +
           " · recorded hours in open corpora: <strong>0</strong> · machine support today: none. " +
           "Enters the Atlas by consent in Phase 1 " +
           '<span class="tag tag--target">TARGET</span>';
