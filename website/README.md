@@ -29,10 +29,16 @@ Then open http://localhost:8080.
 
 ## Publish on GitHub Pages
 
-1. Push this repository to GitHub.
-2. In the repository: **Settings → Pages → Build and deployment**.
-3. Source: *Deploy from a branch* → branch `main`, folder `/website`.
-4. Save. The site publishes at `https://kael-tombo.github.io/MLI/`.
+Deployment is automated by [`.github/workflows/deploy-website.yml`](../.github/workflows/deploy-website.yml):
+
+- GitHub Pages is enabled on this repository with the **GitHub Actions** build source.
+- Every push to `main` that touches `website/**` (or the workflow file) builds and
+  publishes the site automatically. A manual dispatch is also available on the
+  repository's **Actions** tab.
+- Live at: **https://kael-tombo.github.io/MLI/**
+
+If Pages ever needs re-enabling: **Settings → Pages → Build and deployment → Source:
+GitHub Actions**.
 
 ## Design notes (for future edits)
 

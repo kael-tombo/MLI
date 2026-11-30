@@ -75,10 +75,12 @@ These findings from the initial research pass (doc 02) define MLI's strategic op
 ## Website
 
 The public vision & philosophy site lives in [`website/`](website/) — a dependency-free
-single page (`index.html`, `styles.css`, `main.js`). Run it with any static server, or
-publish it via GitHub Pages (**Settings → Pages → deploy from branch `main`, folder
-`/website`** → `https://kael-tombo.github.io/MLI/`). Design notes and editing rules are
-in [`website/README.md`](website/README.md).
+single page (`index.html`, `styles.css`, `main.js`). Run it with any static server
+(`python -m http.server 8123 --directory website`), or view it live at
+**https://kael-tombo.github.io/MLI/** — deployed automatically by
+[`.github/workflows/deploy-website.yml`](.github/workflows/deploy-website.yml) on every
+push to `main` that touches `website/**`. Design notes and editing rules are in
+[`website/README.md`](website/README.md).
 
 ## Current Status
 
