@@ -1,114 +1,27 @@
-/* MLI — main.js
-   1. Hero waveform: speaks once, then idles like a ridge line; reacts to the pointer.
-   2. Mobile menu.
-   3. Pillar accordion: one open at a time.
-   Respects prefers-reduced-motion. No dependencies. */
+/* MLI — main.js  ·  design v2: "Drawing Sheets & a Living Margin"
+   1. Hero trace — the greeting signal: speaks once, idles, follows the pointer.
+   2. Rail — a strip-chart recorder in the margin: fed by scroll energy,
+      pointer presence, and variety pings.
+   3. Sheet index — live section indicator (03 / 08).
+   4. Constellation — interrogate the sixteen varieties; each answers with silence.
+   5. Header state, mobile menu, single-open system rows.
+   No dependencies. prefers-reduced-motion respected throughout. */
 
 (function () {
   "use strict";
 
-  /* ---------- 1. Hero waveform ---------- */
-
-  var canvas = document.getElementById("wave");
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext("2d");
-  var hero = canvas.parentElement;
-
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var w = 0, h = 0, dpr = 1;
-  var pointerX = -1e4, pointerActive = false;
-  var running = true;
 
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = hero.clientWidth;
-    h = hero.clientHeight;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  /* ---------- 5a. header settles onto the paper after the cover ---------- */
+
+  var head = document.getElementById("siteHead");
+  function onScrollHead() {
+    head.classList.toggle("is-scrolled", window.scrollY > 24);
   }
+  window.addEventListener("scroll", onScrollHead, { passive: true });
+  onScrollHead();
 
-  /* Envelope: the page says hello once, then settles into an idle breathing motion. */
-  function envelope(t) {
-    if (t < 0.7) return (t / 0.7) * 0.95;
-    if (t < 2.6) {
-      var b = t - 0.7;
-      return 0.35 + 0.6 * Math.abs(Math.sin(b * 5.2)) * (1 - b / 2.1);
-    }
-    return 0.32 + 0.05 * Math.sin(t * 0.5);
-  }
-
-  function draw(tSec) {
-    ctx.clearRect(0, 0, w, h);
-    var bw = 9, gap = 8, step = bw + gap;
-    var n = Math.ceil(w / step);
-    var base = h * 0.76;
-    var env = envelope(tSec);
-    var speak = tSec >= 0.7 && tSec < 2.6;
-
-    for (var i = 0; i < n; i++) {
-      var x = i * step + gap / 2;
-      var e = 0.42
-        + 0.30 * Math.sin(tSec * 0.9 + i * 0.52)
-        + 0.20 * Math.sin(tSec * 1.9 + i * 0.21 + 2)
-        + (speak ? 0.25 * Math.sin(tSec * 6 + i * 1.3) : 0.08 * Math.sin(tSec * 0.4 + i * 0.13));
-
-      var boost = 1;
-      if (pointerActive && !speak) {
-        var dx = x - pointerX;
-        boost = 1 + 2.6 * Math.exp(-(dx * dx) / (2 * 115 * 115));
-      }
-
-      var bh = Math.min(h * 0.3, Math.max(3, e * env * boost * h * 0.4));
-
-      var color = "rgba(243,239,228,0.30)";
-      if (i % 13 === 5) color = "rgba(178,59,22,0.78)";
-      else if (i % 9 === 0) color = "rgba(217,164,65,0.82)";
-      ctx.fillStyle = color;
-
-      var y = base - bh / 2;
-      if (ctx.roundRect) {
-        ctx.beginPath();
-        ctx.roundRect(x, y, bw, bh, bw / 2);
-        ctx.fill();
-      } else {
-        ctx.fillRect(x, y, bw, bh);
-      }
-    }
-  }
-
-  function loop(ts) {
-    if (running) draw(ts / 1000);
-    if (!reduced) window.requestAnimationFrame(loop);
-  }
-
-  resize();
-  window.addEventListener("resize", function () { resize(); if (reduced) draw(3); });
-
-  if (reduced) {
-    draw(3); /* one calm static frame */
-  } else {
-    /* Only animate while the hero is on screen. */
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        running = entries[0].isIntersecting;
-      }, { threshold: 0.05 });
-      io.observe(hero);
-    }
-    hero.addEventListener("pointermove", function (e) {
-      var rect = hero.getBoundingClientRect();
-      pointerX = e.clientX - rect.left;
-      pointerActive = true;
-    });
-    hero.addEventListener("pointerleave", function () {
-      pointerActive = false;
-    });
-    window.requestAnimationFrame(loop);
-  }
-
-  /* ---------- 2. Mobile menu ---------- */
+  /* ---------- 5b. mobile menu ---------- */
 
   var btn = document.getElementById("menuBtn");
   var nav = document.getElementById("siteNav");
@@ -132,16 +45,276 @@
     });
   }
 
-  /* ---------- 3. Pillars: one open at a time ---------- */
+  /* ---------- 5c. one system open at a time ---------- */
 
-  var pillars = Array.prototype.slice.call(document.querySelectorAll("details.pillar"));
-  pillars.forEach(function (d) {
+  var systems = Array.prototype.slice.call(document.querySelectorAll("details.system"));
+  systems.forEach(function (d) {
     d.addEventListener("toggle", function () {
       if (d.open) {
-        pillars.forEach(function (other) {
-          if (other !== d) other.open = false;
-        });
+        systems.forEach(function (o) { if (o !== d) o.open = false; });
       }
+    });
+  });
+
+  /* ---------- 1. the hero trace ---------- */
+
+  function heroTrace() {
+    var canvas = document.getElementById("heroWave");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var hero = canvas.parentElement;
+    var w = 0, h = 0, dpr = 1;
+    var px = -1e4, pActive = false;
+    var running = true;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    /* The greeting: one spoken burst, then a calm idle. */
+    function envelope(t) {
+      if (t < 0.7) return (t / 0.7) * 0.95;
+      if (t < 2.6) {
+        var b = t - 0.7;
+        return 0.35 + 0.6 * Math.abs(Math.sin(b * 5.2)) * (1 - b / 2.1);
+      }
+      return 0.32 + 0.05 * Math.sin(t * 0.5);
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      var base = h * 0.74;
+      var env = envelope(t);
+      var speak = t >= 0.7 && t < 2.6;
+
+      /* baseline */
+      ctx.strokeStyle = "rgba(245,240,228,0.10)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, base); ctx.lineTo(w, base); ctx.stroke();
+
+      var step = 6;
+      var n = Math.ceil(w / step);
+      var pts = [];
+      for (var i = 0; i <= n; i++) {
+        var x = i * step;
+        var e = 0.42
+          + 0.30 * Math.sin(t * 0.9 + i * 0.52)
+          + 0.20 * Math.sin(t * 1.9 + i * 0.21 + 2)
+          + (speak ? 0.25 * Math.sin(t * 6 + i * 1.3) : 0.08 * Math.sin(t * 0.4 + i * 0.13));
+        var boost = 1;
+        if (pActive && !speak) {
+          var dx = x - px;
+          boost = 1 + 2.4 * Math.exp(-(dx * dx) / (2 * 110 * 110));
+        }
+        var y = base - e * env * boost * h * 0.17;
+        pts.push([x, y]);
+      }
+
+      /* the trace */
+      ctx.strokeStyle = "rgba(217,164,65,0.92)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var j = 0; j < pts.length; j++) {
+        if (j === 0) ctx.moveTo(pts[j][0], pts[j][1]);
+        else ctx.lineTo(pts[j][0], pts[j][1]);
+      }
+      ctx.stroke();
+
+      /* sparse event marks, like chart annotations */
+      ctx.strokeStyle = "rgba(178,59,22,0.85)";
+      ctx.lineWidth = 2;
+      for (var k = 6; k < pts.length; k += 17) {
+        ctx.beginPath();
+        ctx.moveTo(pts[k][0], pts[k][1] - 5);
+        ctx.lineTo(pts[k][0], pts[k][1] + 5);
+        ctx.stroke();
+      }
+    }
+
+    function loop(ts) {
+      if (running) draw(ts / 1000);
+      if (!reduced) window.requestAnimationFrame(loop);
+    }
+
+    resize();
+    window.addEventListener("resize", function () { resize(); if (reduced) draw(3); });
+
+    if (reduced) {
+      draw(3);
+    } else {
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          running = entries[0].isIntersecting;
+        }, { threshold: 0.05 }).observe(hero);
+      }
+      hero.addEventListener("pointermove", function (e) {
+        var r = hero.getBoundingClientRect();
+        px = e.clientX - r.left;
+        pActive = true;
+      });
+      hero.addEventListener("pointerleave", function () { pActive = false; });
+      window.requestAnimationFrame(loop);
+    }
+  }
+  heroTrace();
+
+  /* ---------- 2. the rail: a strip-chart recorder ---------- */
+
+  var railEnergy = 0;   /* scroll energy, decays each frame */
+  var pulseEnergy = 0;  /* variety pings */
+  var railPointer = false;
+  var lastY = window.scrollY;
+
+  window.addEventListener("scroll", function () {
+    var dy = Math.abs(window.scrollY - lastY);
+    lastY = window.scrollY;
+    railEnergy = Math.min(1.4, railEnergy + dy / 260);
+  }, { passive: true });
+
+  window.addEventListener("pointermove", function (e) {
+    var rail = document.querySelector(".rail");
+    if (!rail) return;
+    railPointer = e.clientX < 120;
+  });
+
+  function railChart() {
+    var rail = document.querySelector(".rail");
+    var canvas = document.getElementById("railWave");
+    if (!rail || !canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var w = 0, h = 0, dpr = 1, rowH = 3;
+    var samples = [];
+
+    function resize() {
+      if (!rail.clientWidth || !rail.clientHeight) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rail.clientWidth; h = rail.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var rows = Math.ceil(h / rowH);
+      while (samples.length < rows) samples.push(0);
+      samples.length = rows;
+    }
+
+    function nextSample(t) {
+      var level = 0.14 + railEnergy * 0.8 + (railPointer ? 0.45 : 0) + pulseEnergy;
+      var noise = 0.5
+        + 0.34 * Math.sin(t * 1.7)
+        + 0.16 * Math.sin(t * 4.3 + 1.2);
+      return level * noise;
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, w, h);
+      var cx = w / 2;
+      /* center guide line */
+      ctx.strokeStyle = "rgba(32,28,21,0.14)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+      /* the recorded trace */
+      for (var i = 0; i < samples.length - 1; i++) {
+        var s = samples[i];
+        var y0 = i * rowH, y1 = (i + 1) * rowH;
+        var x0 = cx + s * (w / 2 - 7);
+        var x1 = cx + samples[i + 1] * (w / 2 - 7);
+        ctx.strokeStyle = Math.abs(s) > 0.5
+          ? "rgba(178,59,22,0.9)"
+          : "rgba(32,28,21,0.75)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+    }
+
+    var t = 0;
+    function frame() {
+      t += 0.05;
+      railEnergy *= 0.92;
+      pulseEnergy *= 0.955;
+      if (pulseEnergy < 0.02) pulseEnergy = 0;
+      samples.shift();
+      samples.push(nextSample(t));
+      render();
+    }
+
+    function loop() {
+      frame();
+      if (!reduced) window.requestAnimationFrame(loop);
+    }
+
+    resize();
+    window.addEventListener("resize", function () {
+      resize();
+      if (reduced) render();
+    });
+
+    if (reduced) {
+      for (var i = 0; i < 90; i++) {
+        t += 0.05;
+        samples.shift();
+        samples.push(nextSample(t));
+      }
+      render();
+    } else {
+      window.requestAnimationFrame(loop);
+    }
+  }
+  railChart();
+
+  function pingRail(strength) {
+    pulseEnergy = Math.min(1.6, pulseEnergy + (strength || 1));
+  }
+
+  /* ---------- 3. sheet index indicator ---------- */
+
+  var railSheet = document.getElementById("railSheet");
+  var sheets = Array.prototype.slice.call(document.querySelectorAll("[data-sheet]"));
+  if (railSheet && sheets.length && "IntersectionObserver" in window) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          railSheet.textContent = en.target.getAttribute("data-sheet") + " / 08";
+        }
+      });
+    }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+    sheets.forEach(function (s) { so.observe(s); });
+  }
+
+  /* ---------- 4. the constellation ---------- */
+
+  var fieldNote = document.getElementById("fieldNote");
+  var pingCount = document.getElementById("pingCount");
+  var pinged = {};
+  var total = 16;
+
+  Array.prototype.slice.call(document.querySelectorAll(".var")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      var name = b.textContent.trim();
+      document.querySelectorAll(".var").forEach(function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      pinged[name] = true;
+      var n = Object.keys(pinged).length;
+      if (fieldNote) {
+        fieldNote.innerHTML = "<strong>" + name + "</strong> — documented in research " +
+          '<span class="tag tag--fact">FACT</span>' +
+          " · recorded hours in open corpora: <strong>0</strong> · machine support today: none. " +
+          "Enters the Atlas by consent in Phase 1 " +
+          '<span class="tag tag--target">TARGET</span>';
+      }
+      if (pingCount) {
+        pingCount.textContent = "Pinged " + n + " of " + total +
+          " varieties · machine answers so far: 0 · that silence is the work.";
+      }
+      pingRail(1.1);
     });
   });
 })();

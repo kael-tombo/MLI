@@ -4,35 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MLI — Malagasy Language Intelligence</title>
-<meta name="description" content="Making Malagasy a first-class language of artificial intelligence: consented speech corpora, honest evaluation, and voice agents for Madagascar. Founding blueprint — evidence first.">
+<meta name="description" content="Making Malagasy a first-class language of artificial intelligence: a consented Speech Atlas, models measured before they are trusted, and honest evaluation. Founding blueprint — the measured zero, the vision, the systems.">
 <meta property="og:title" content="MLI — Malagasy Language Intelligence">
-<meta property="og:description" content="The intelligence layer between Malagasy speakers and the digital world. Every claim labeled, every source cited.">
+<meta property="og:description" content="The intelligence layer between Malagasy speakers and the digital world. Eight drawing sheets, one living signal. Every claim labeled.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head">
+<!-- Living margin: the strip-chart recorder of a language machines cannot yet hear -->
+<aside class="rail" aria-hidden="true">
+  <canvas id="railWave"></canvas>
+  <p class="rail__sheet" id="railSheet">00 / 08</p>
+</aside>
+
+<header class="site-head" id="siteHead">
   <div class="site-head__inner">
     <a class="brand" href="#top" aria-label="MLI — back to top">
-      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#B23B16"/><g stroke="#F3EFE4" stroke-width="5" stroke-linecap="round"><line x1="13" y1="27" x2="13" y2="37"/><line x1="22" y1="19" x2="22" y2="45"/><line x1="32" y1="25" x2="32" y2="39" stroke="#D9A441"/><line x1="42" y1="15" x2="42" y2="49"/><line x1="51" y1="28" x2="51" y2="36"/></g></svg>
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#B23B16"/><g stroke="#F5F0E4" stroke-width="5" stroke-linecap="round"><line x1="13" y1="27" x2="13" y2="37"/><line x1="22" y1="19" x2="22" y2="45"/><line x1="32" y1="25" x2="32" y2="39" stroke="#D9A441"/><line x1="42" y1="15" x2="42" y2="49"/><line x1="51" y1="28" x2="51" y2="36"/></g></svg>
       <span class="brand__word">MLI</span>
       <span class="brand__sub">Malagasy Language Intelligence</span>
     </a>
     <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span class="visually-hidden">Menu</span></button>
     <nav id="siteNav" class="site-nav" aria-label="Sections">
       <a href="#evidence">Evidence</a>
-      <a href="#vision">Vision</a>
-      <a href="#philosophy">Philosophy</a>
-      <a href="#pillars">Pillars</a>
+      <a href="#vision">Voices</a>
+      <a href="#philosophy">Rules</a>
+      <a href="#pillars">Systems</a>
       <a href="#atlas">Atlas</a>
       <a href="#bench">Benchmark</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="#roadmap">Schedule</a>
       <a href="#charter">Charter</a>
       <a class="site-nav__cta" href="https://github.com/kael-tombo/MLI">Read the blueprint</a>
     </nav>
@@ -41,77 +47,78 @@
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <canvas id="wave" aria-hidden="true"></canvas>
+<!-- ============ COVER — the greeting ============ -->
+<section class="hero" id="top" data-sheet="00">
+  <canvas id="heroWave" aria-hidden="true"></canvas>
   <div class="hero__inner container">
-    <p class="hero__kicker">Malagasy Language Intelligence · a founding blueprint for AI in the language of Madagasikara</p>
+    <p class="hero__kicker">MLI · founding blueprint · rev 1.0 · Antananarivo, Madagasikara · 30 Nov 2026</p>
     <h1 class="hero__greet">Salama<span class="hero__dot">.</span></h1>
-    <p class="hero__translation">hello, in Malagasy</p>
+    <p class="hero__translation">hello — in the language of Madagasikara</p>
     <h2 class="hero__claim">Intelligence should speak your language.</h2>
-    <p class="hero__lede">MLI builds the intelligence layer between Malagasy speakers and the digital world — consented speech corpora, validated models, honest evaluation, and agents that do useful work. Rooted in Madagascar. Built with Malagasy speakers.</p>
+    <p class="hero__lede">MLI is the intelligence layer between Malagasy speakers and the digital world: a consented Speech Atlas, models that are measured before they are trusted, and agents that do useful work — in the language millions of people already think in.</p>
     <div class="hero__actions">
       <a class="btn btn--solid" href="https://github.com/kael-tombo/MLI">Read the blueprint</a>
-      <a class="btn btn--ghost" href="#evidence">See the evidence</a>
+      <a class="btn btn--ghost" href="#evidence">See the measured zero</a>
     </div>
-    <p class="hero__facts"><span class="tag tag--fact tag--ondark">FACT</span> 0 validated hours of Malagasy exist in open speech corpora&nbsp;&nbsp;·&nbsp;&nbsp;<span class="tag tag--est tag--ondark">EST</span> about 25 million people speak the language today</p>
+    <p class="hero__facts"><span class="tag tag--fact tag--ondark">FACT</span> 0 validated hours of Malagasy exist in open speech corpora&nbsp;&nbsp;·&nbsp;&nbsp;<span class="tag tag--est tag--ondark">EST</span> ≈ 25 million people speak the language today</p>
   </div>
 </section>
 
-<!-- ============ EVIDENCE ============ -->
-<section id="evidence" class="section section--rice">
-  <div class="band">
-    <div class="container band__inner">
-      <h2>The most important number in Malagasy AI is zero</h2>
-      <span class="band__note">verified 2026-11-30 · sources cited below</span>
-    </div>
-  </div>
-  <div class="container section__body">
-    <p class="lead">Not because the language is small — because nobody has built the layer. These are measurements, not opinions. Each one is verified against its primary source in the founding blueprint.</p>
-    <div class="panel" role="list">
-      <div class="readout" role="listitem">
-        <div class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="readout__num">0</p>
-        <p class="readout__label">validated hours of Malagasy in Mozilla Common Voice</p>
-        <p class="readout__cap">Common Voice holds 29,295 validated hours across 295 languages. Malagasy is one of roughly 163 languages with none.</p>
-        <p class="readout__src"><span class="tag tag--fact">FACT</span> <a href="https://commonvoice.mozilla.org/en/datasets">Common Voice datasets</a></p>
+<!-- ============ SHEET 01 — the measured zero ============ -->
+<section id="evidence" class="sheet" data-sheet="01">
+  <div class="container">
+    <header class="sheet-head">
+      <p class="sheet-index"><span class="sheet-no">Sheet 01 / 08</span><span class="sheet-title-inline">The measured zero</span><span class="sheet-rev">rev 1.0 · sources verified 2026-11-30</span></p>
+      <h2 class="sheet-title">The most important number in Malagasy AI is zero.</h2>
+      <p class="sheet-sub">Not because the language is small — because nobody built the layer. Four measurements, each verified at its primary source. Zero is the finding. Infrastructure is the answer.</p>
+    </header>
+    <p class="stamp-row"><span class="stamp">AUDITED · SOURCES: BLUEPRINT §02</span></p>
+    <div class="ledger">
+      <div class="row">
+        <p class="row__val">0<span class="row__unit">h</span></p>
+        <div class="row__body">
+          <p class="row__claim">validated Malagasy speech in Mozilla Common Voice</p>
+          <p class="row__cap">Common Voice holds 29,295 validated hours across 295 languages. Malagasy is one of roughly 163 languages with none.</p>
+          <p class="row__src"><span class="tag tag--fact">FACT</span> <a href="https://commonvoice.mozilla.org/en/datasets">Common Voice datasets</a></p>
+        </div>
       </div>
-      <div class="readout" role="listitem">
-        <div class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="readout__num">0.2<span class="readout__unit">hours</span></p>
-        <p class="readout__label">of Malagasy in Whisper's training data, out of 680,000 total</p>
-        <p class="readout__cap">Languages at this data level score word error rates above 75% in published results. General models are effectively blind in Malagasy.</p>
-        <p class="readout__src"><span class="tag tag--fact">FACT</span> <a href="https://cdn.openai.com/papers/whisper.pdf">Whisper paper, appendix E</a></p>
+      <div class="row">
+        <p class="row__val">0.2<span class="row__unit">h</span></p>
+        <div class="row__body">
+          <p class="row__claim">of Malagasy in Whisper's training set, out of 680,000 hours</p>
+          <p class="row__cap">Languages at this data level score word error rates above 75% in published results. General models are effectively blind in Malagasy.</p>
+          <p class="row__src"><span class="tag tag--fact">FACT</span> <a href="https://cdn.openai.com/papers/whisper.pdf">Whisper paper, appendix E</a></p>
+        </div>
       </div>
-      <div class="readout" role="listitem">
-        <div class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="readout__num">0</p>
-        <p class="readout__label">production Malagasy voices on the major cloud platforms</p>
-        <p class="readout__cap">Google Cloud lists none. Azure offers custom fine-tuning only. The best open voice is single-speaker and licensed for research, not production.</p>
-        <p class="readout__src"><span class="tag tag--fact">FACT</span> <a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support">Azure languages</a> · <a href="https://cloud.google.com/text-to-speech/docs/list-voices-and-types">Google voices</a></p>
+      <div class="row">
+        <p class="row__val">0</p>
+        <div class="row__body">
+          <p class="row__claim">production Malagasy voices on the major cloud platforms</p>
+          <p class="row__cap">Google Cloud lists none. Azure offers custom fine-tuning only. The best open voice is single-speaker and licensed for research, not production.</p>
+          <p class="row__src"><span class="tag tag--fact">FACT</span> <a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support">Azure languages</a> · <a href="https://cloud.google.com/text-to-speech/docs/list-voices-and-types">Google voices</a></p>
+        </div>
       </div>
-      <div class="readout" role="listitem">
-        <div class="vu vu--lit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="readout__num readout__num--gold">60</p>
-        <p class="readout__label">varieties of Malagasy documented by research — alive, distinct, uncounted by machines</p>
-        <p class="readout__cap">Twelve thousand terms collected across 60 varieties in the largest dialect study to date (2018–19). Served by language technology today: zero.</p>
-        <p class="readout__src"><span class="tag tag--fact">FACT</span> <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0240170">Serva &amp; Pasquini, PLoS ONE</a></p>
+      <div class="row">
+        <p class="row__val row__val--gold">60</p>
+        <div class="row__body">
+          <p class="row__claim">varieties documented by research — alive, distinct, served by machines: none</p>
+          <p class="row__cap">Twelve thousand terms collected across 60 varieties in the largest dialect study to date (2018–19). This is the signal that nobody is recording.</p>
+          <p class="row__src"><span class="tag tag--fact">FACT</span> <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0240170">Serva &amp; Pasquini, PLoS ONE</a></p>
+        </div>
       </div>
     </div>
     <p class="afterline">This is not a market gap. It is missing infrastructure — and it is our founding reason to exist. <a class="inline-link" href="https://github.com/kael-tombo/MLI/blob/main/docs/02-market-and-opportunity-research.md">The full source log lives in the blueprint.</a></p>
   </div>
 </section>
 
-<!-- ============ VISION ============ -->
-<section id="vision" class="section section--night">
-  <div class="band">
-    <div class="container band__inner">
-      <h2>One language, every voice</h2>
-      <span class="band__note">the intended operating reality</span>
-    </div>
-  </div>
-  <div class="container section__body">
-    <p class="lead lead--ondark">Not eight separate products — one shared language intelligence, powering every scenario below.</p>
+<!-- ============ SHEET 02 — voices in the dark ============ -->
+<section id="vision" class="sheet sheet--night" data-sheet="02">
+  <div class="container">
+    <header class="sheet-head">
+      <p class="sheet-index"><span class="sheet-no">Sheet 02 / 08</span><span class="sheet-title-inline">One language, every voice</span><span class="sheet-rev">transcript · future</span></p>
+      <h2 class="sheet-title">One language, every voice.</h2>
+      <p class="sheet-sub sheet-sub--ondark">What this infrastructure must one day hold — eight utterances, one shared language intelligence.</p>
+    </header>
     <div class="voices">
       <div class="voice"><p class="voice__who">A farmer</p><p class="voice__says">“What should I do about the blight on my rice?” — asked in her own words, answered the same way.</p></div>
       <div class="voice"><p class="voice__who">An operator</p><p class="voice__says">An equipment failure reported by voice, structured and logged before the shift ends.</p></div>
@@ -122,160 +129,100 @@
       <div class="voice"><p class="voice__who">An institution</p><p class="voice__says">Approved public information, reachable by voice, with its source attached.</p></div>
       <div class="voice"><p class="voice__who">A developer</p><p class="voice__says">One API. Malagasy in. Intelligence out.</p></div>
     </div>
-    <p class="voices__close">These are not demos. Each becomes a claim only when its evaluation says so — measured, reviewed by native speakers, and published.</p>
+    <p class="voices__close">These are not demos. Each becomes a claim when its evaluation says so — measured, reviewed by native speakers, published.</p>
   </div>
 </section>
 
-<!-- ============ PHILOSOPHY ============ -->
-<section id="philosophy" class="section section--rice">
-  <div class="band">
-    <div class="container band__inner">
-      <h2>A philosophy you can audit</h2>
-      <span class="band__note">every claim carries a label</span>
-    </div>
-  </div>
-  <div class="container section__body">
-    <p class="lead">We label what we say. Facts are sourced. Estimates are named as estimates. Hypotheses are tracked until they die or graduate. The vocabulary is small on purpose:</p>
-    <ul class="legend">
-      <li><span class="tag tag--fact">FACT</span> verified against a cited primary source</li>
-      <li><span class="tag tag--est">EST</span> estimate — to be replaced by measurement</li>
-      <li><span class="tag tag--hyp">HYP</span> hypothesis — testable, and tested</li>
-      <li><span class="tag tag--tbd">TBD</span> flagged for verification, with a deadline</li>
-    </ul>
-    <div class="beliefs">
-      <div class="belief">
-        <h3>Malagasy first — and only</h3>
-        <p>Not a beachhead for a pan-African portfolio. A second language begins only after seven explicit gates pass: quality, data process, independent evaluation, a production application, paying demand, stable APIs, and team capacity.</p>
-      </div>
-      <div class="belief">
-        <h3>Evidence over demonstration</h3>
-        <p>No public performance claim without a versioned benchmark run. We publish our numbers and the method that produced them, so anyone can check them.</p>
-      </div>
-      <div class="belief">
-        <h3>The language is not ours to own</h3>
-        <p>Malagasy is a shared cultural resource. MLI is a steward of consented data — never an owner of a heritage. Attribution, fair compensation, and the right to be forgotten are built into the pipeline, not promised in a policy.</p>
-      </div>
-      <div class="belief">
-        <h3>Consent is architectural</h3>
-        <p>Five separate permissions per contributor: research, commercial training, voice cloning, redistribution, retention — each opt-in, each revocable. Voice is personal data under Madagascar's Law 2014-038, and we treat it that way. <span class="tag tag--fact">FACT</span></p>
-      </div>
-      <div class="belief">
-        <h3>Native speakers govern quality</h3>
-        <p>Linguists and native reviewers sign off on corpora, transcripts, and every model release. A pleasant synthetic voice is not necessarily an accurate one; a fluent answer is not necessarily a true one.</p>
-      </div>
-      <div class="belief">
-        <h3>Variety is self-declared</h3>
-        <p>Sixty documented varieties, from the highlands to the coast. Speakers register their own — we never infer a person's language from their face, their region, or their name.</p>
-      </div>
-      <div class="belief">
-        <h3>No dependency is destiny</h3>
-        <p>Every model sits behind an adapter. Providers are replaceable by configuration, and we re-prove it at every release. The defensible asset is the consented corpus and the evaluation around it — not borrowed weights.</p>
-      </div>
+<!-- ============ SHEET 03 — auditable rules ============ -->
+<section id="philosophy" class="sheet" data-sheet="03">
+  <div class="container">
+    <header class="sheet-head">
+      <p class="sheet-index"><span class="sheet-no">Sheet 03 / 08</span><span class="sheet-title-inline">Rules we can audit</span><span class="sheet-rev">binding on the founder</span></p>
+      <h2 class="sheet-title">A philosophy you can audit.</h2>
+      <p class="sheet-sub">We label what we say. Facts are sourced, estimates are named, hypotheses are tracked until they die or graduate. The vocabulary is small on purpose: <span class="tag tag--fact">FACT</span> verified · <span class="tag tag--est">EST</span> estimate · <span class="tag tag--hyp">HYP</span> hypothesis · <span class="tag tag--tbd">TBD</span> verification pending.</p>
+    </header>
+    <div class="articles">
+      <div class="article"><p class="article__no">A.1</p><h3>Malagasy first — and only</h3><p>Not a beachhead for a pan-African portfolio. A second language begins only after seven explicit gates pass: quality, data process, independent evaluation, a production application, paying demand, stable APIs, and team capacity.</p></div>
+      <div class="article"><p class="article__no">A.2</p><h3>Evidence over demonstration</h3><p>No public performance claim without a versioned benchmark run. We publish our numbers and the method that produced them, so anyone can check them.</p></div>
+      <div class="article"><p class="article__no">A.3</p><h3>The language is not ours to own</h3><p>Malagasy is a shared cultural resource. MLI is a steward of consented data — never an owner of a heritage. Attribution, fair compensation, and the right to be forgotten are built into the pipeline, not promised in a policy.</p></div>
+      <div class="article"><p class="article__no">A.4</p><h3>Consent is architectural</h3><p>Five separate permissions per contributor: research, commercial training, voice cloning, redistribution, retention — each opt-in, each revocable. Voice is personal data under Madagascar's Law 2014-038, and we treat it that way. <span class="tag tag--fact">FACT</span></p></div>
+      <div class="article"><p class="article__no">A.5</p><h3>Native speakers govern quality</h3><p>Linguists and native reviewers sign off on corpora, transcripts, and every model release. A pleasant synthetic voice is not necessarily an accurate one; a fluent answer is not necessarily a true one.</p></div>
+      <div class="article"><p class="article__no">A.6</p><h3>Variety is self-declared</h3><p>Sixty documented varieties, from the highlands to the coast. Speakers register their own — we never infer a person's language from their face, their region, or their name.</p></div>
+      <div class="article"><p class="article__no">A.7</p><h3>No dependency is destiny</h3><p>Every model sits behind an adapter. Providers are replaceable by configuration, and we re-prove it at every release. The defensible asset is the consented corpus and the evaluation around it — not borrowed weights.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ PILLARS ============ -->
-<section id="pillars" class="section section--night">
-  <div class="band">
-    <div class="container band__inner">
-      <h2>Six pillars, one stack</h2>
-      <span class="band__note">every capability is a service behind a contract</span>
+<!-- ============ SHEET 04 — six systems ============ -->
+<section id="pillars" class="sheet" data-sheet="04">
+  <div class="container">
+    <header class="sheet-head">
+      <p class="sheet-index"><span class="sheet-no">Sheet 04 / 08</span><span class="sheet-title-inline">Six systems, one stack</span><span class="sheet-rev">contracts in blueprint §04</span></p>
+      <h2 class="sheet-title">Six systems, one stack.</h2>
+      <p class="sheet-sub">Every capability is a service behind a stable contract. The first application is the platform's own integration test.</p>
+    </header>
+    <div class="systems">
+      <details class="system" open>
+        <summary><span class="system__name">Understanding speech</span><span class="system__one">Streaming recognition, regional vocabulary, code-switching, noise robustness.</span><span class="system__plus" aria-hidden="true"></span></summary>
+        <div class="system__panel">
+          <ul class="system__caps"><li>Speech-to-text with the verbatim original preserved</li><li>Word and character error rates reported per variety</li><li>Malagasy–French code-switching as first-class input</li></ul>
+          <p class="system__path"><span class="tag tag--target">PATH</span> Fine-tune permissively licensed models on consented Atlas data. Zero-shot baselines measured first; the best non-commercial references benchmarked for context — never shipped.</p>
+        </div>
+      </details>
+      <details class="system">
+        <summary><span class="system__name">Speaking naturally</span><span class="system__one">Synthesis, pronunciation control, prosody — in a language with no production voice.</span><span class="system__plus" aria-hidden="true"></span></summary>
+        <div class="system__panel">
+          <ul class="system__caps"><li>First MLI voice trained on consented read speech</li><li>Lexicon hooks for domain terms and names</li><li>Native-listener intelligibility and preference tests before anything ships</li></ul>
+          <p class="system__path"><span class="tag tag--target">PATH</span> No voice cloning and no synthetic persona of a real person until consent safeguards and legal review exist. Compensation and consent for every recorded hour.</p>
+        </div>
+      </details>
+      <details class="system">
+        <summary><span class="system__name">Reading the language</span><span class="system__one">Normalization, identification, terminology, retrieval — for real Malagasy.</span><span class="system__plus" aria-hidden="true"></span></summary>
+        <div class="system__panel">
+          <ul class="system__caps"><li>Verbatim kept; a normalized layer added, never substituted</li><li>Lexical Atlas with regional variants and validation status</li><li>Translation only as a labeled interim bridge — never native understanding</li></ul>
+          <p class="system__path"><span class="tag tag--target">PATH</span> Build on existing Malagasy linguistic research — finite-state morphology, lexical databases, grammar work — rather than reinventing it.</p>
+        </div>
+      </details>
+      <details class="system">
+        <summary><span class="system__name">Knowing with sources</span><span class="system__one">Grounded answers over approved, licensed, traceable knowledge.</span><span class="system__plus" aria-hidden="true"></span></summary>
+        <div class="system__panel">
+          <ul class="system__caps"><li>Every answer carries its sources</li><li>Approved corpora only — education, agriculture, industry, public information</li><li>Uncertainty communicated, not hidden</li></ul>
+          <p class="system__path"><span class="tag tag--target">PATH</span> Scraped internet text is not trustworthy by default. Groundedness and hallucination rates are benchmark gates, not vibes.</p>
+        </div>
+      </details>
+      <details class="system">
+        <summary><span class="system__name">Conversing</span><span class="system__one">Multi-turn context, clarification, honest limits. Useful beats fluent.</span><span class="system__plus" aria-hidden="true"></span></summary>
+        <div class="system__panel">
+          <ul class="system__caps"><li>Context retained across turns; clarification asked when needed</li><li>French code-switching handled experimentally, and labeled as such</li><li>Out-of-scope means out-of-scope, said plainly</li></ul>
+          <p class="system__path"><span class="tag tag--target">PATH</span> Frontier and open models probed on Malagasy with a fixed scenario set before any is chosen. No model gets the job by reputation.</p>
+        </div>
+      </details>
+      <details class="system">
+        <summary><span class="system__name">Doing work</span><span class="system__one">Agents that act, confirm, escalate — with an audit trail for every step.</span><span class="system__plus" aria-hidden="true"></span></summary>
+        <div class="system__panel">
+          <ul class="system__caps"><li>Consequential actions require explicit authorization and read-back confirmation</li><li>Human escalation built into sensitive workflows</li><li>One reliable, measurable agent before any swarm</li></ul>
+          <p class="system__path"><span class="tag tag--target">PATH</span> The flagship: a Malagasy Voice &amp; Knowledge Agent — voice in, grounded answer or authorized action out, human help one sentence away.</p>
+        </div>
+      </details>
     </div>
-  </div>
-  <div class="container section__body">
-    <details class="pillar" open>
-      <summary>
-        <svg class="pillar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h2l2-6 3 12 3-9 2 5 2-2h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="pillar__name">Understanding speech</span>
-        <span class="pillar__one">Streaming recognition, regional vocabulary, Malagasy–French code-switching, noise robustness, names and numbers.</span>
-        <span class="pillar__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="pillar__panel">
-        <ul class="pillar__caps"><li>Speech-to-text with verbatim preserved</li><li>Word and character error rates reported per variety</li><li>Code-switched speech treated as first-class input</li></ul>
-        <p class="pillar__path"><span class="tag tag--target tag--ondark">PATH</span> Fine-tune permissively licensed models on consented Atlas data. Zero-shot baselines measured first; the best non-commercial references benchmarked for context, never shipped.</p>
-      </div>
-    </details>
-    <details class="pillar">
-      <summary>
-        <svg class="pillar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l5 4V6l-5 4H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 9c1.5 1.5 1.5 4.5 0 6M18 7c2.5 2.5 2.5 7.5 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span class="pillar__name">Speaking naturally</span>
-        <span class="pillar__one">Natural synthesis, pronunciation control, prosody, and consented voices — in a language with no production voice today.</span>
-        <span class="pillar__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="pillar__panel">
-        <ul class="pillar__caps"><li>First MLI voice trained on consented read speech</li><li>Lexicon hooks for domain terms and names</li><li>Native-listener intelligibility and preference tests before anything ships</li></ul>
-        <p class="pillar__path"><span class="tag tag--target tag--ondark">PATH</span> No voice cloning, no synthetic persona of a real person, until consent safeguards and legal review exist. Compensation and consent for every recorded hour.</p>
-      </div>
-    </details>
-    <details class="pillar">
-      <summary>
-        <svg class="pillar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span class="pillar__name">Reading the language</span>
-        <span class="pillar__one">Normalization, language identification, terminology, and retrieval that respect real Malagasy — including its informal registers.</span>
-        <span class="pillar__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="pillar__panel">
-        <ul class="pillar__caps"><li>Verbatim text kept; a normalized layer added, never substituted</li><li>Lexical Atlas with regional variants and validation status</li><li>Translation used only as a labeled interim bridge — never mistaken for native understanding</li></ul>
-        <p class="pillar__path"><span class="tag tag--target tag--ondark">PATH</span> Build on existing Malagasy linguistic research — finite-state morphology, lexical databases, grammar work — rather than reinventing it.</p>
-      </div>
-    </details>
-    <details class="pillar">
-      <summary>
-        <svg class="pillar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h7M8 13h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span class="pillar__name">Knowing with sources</span>
-        <span class="pillar__one">Document understanding, semantic search, and grounded answers over approved, licensed, traceable knowledge.</span>
-        <span class="pillar__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="pillar__panel">
-        <ul class="pillar__caps"><li>Every answer carries its sources</li><li>Approved corpora only — education, agriculture, industry, public information</li><li>Uncertainty communicated, not hidden</li></ul>
-        <p class="pillar__path"><span class="tag tag--target tag--ondark">PATH</span> Scraped internet text is not treated as trustworthy by default. Groundedness and hallucination rates are benchmark gates, not vibes.</p>
-      </div>
-    </details>
-    <details class="pillar">
-      <summary>
-        <svg class="pillar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12v9H8l-4 3V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 9h2v9h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span class="pillar__name">Conversing</span>
-        <span class="pillar__one">Multi-turn context, clarification, regional interpretation, and honest limits — useful beats fluent.</span>
-        <span class="pillar__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="pillar__panel">
-        <ul class="pillar__caps"><li>Context retained across turns; clarification asked when needed</li><li>French code-switching handled experimentally, and labeled as such</li><li>Out-of-scope means out-of-scope, said plainly</li></ul>
-        <p class="pillar__path"><span class="tag tag--target tag--ondark">PATH</span> Frontier and open models probed on Malagasy with a fixed scenario set before any is chosen. No model gets the job by reputation.</p>
-      </div>
-    </details>
-    <details class="pillar">
-      <summary>
-        <svg class="pillar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6.2M4 12V7m0 5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="pillar__name">Doing work</span>
-        <span class="pillar__one">Agents that listen, understand, retrieve, decide, act, confirm, and escalate — with an audit trail for every step.</span>
-        <span class="pillar__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="pillar__panel">
-        <ul class="pillar__caps"><li>Consequential actions require explicit authorization and read-back confirmation</li><li>Human escalation built into sensitive workflows</li><li>One reliable, measurable agent before any swarm</li></ul>
-        <p class="pillar__path"><span class="tag tag--target tag--ondark">PATH</span> The flagship: a Malagasy Voice &amp; Knowledge Agent — voice in, grounded answer or authorized action out, human help one sentence away.</p>
-      </div>
-    </details>
   </div>
 </section>
 
-<!-- ============ ATLAS ============ -->
-<section id="atlas" class="section section--rice">
-  <div class="band">
-    <div class="container band__inner">
-      <h2>The Malagasy Speech Atlas</h2>
-      <span class="band__note">our founding asset</span>
-    </div>
-  </div>
-  <div class="container section__body">
-    <p class="lead">A governed, consented, continuously improving linguistic resource — the first serious speech corpus for this language.</p>
+<!-- ============ SHEET 05 — the atlas ============ -->
+<section id="atlas" class="sheet" data-sheet="05">
+  <div class="container">
+    <header class="sheet-head">
+      <p class="sheet-index"><span class="sheet-no">Sheet 05 / 08</span><span class="sheet-title-inline">The Speech Atlas</span><span class="sheet-rev">five permissions per hour</span></p>
+      <h2 class="sheet-title">The Malagasy Speech Atlas.</h2>
+      <p class="sheet-sub">A governed, consented, continuously improving linguistic resource — the first serious speech corpus for this language.</p>
+    </header>
     <table class="atlas-table">
       <thead><tr><th>Dataset</th><th>Purpose</th><th>Year-one target</th><th>Status</th></tr></thead>
       <tbody>
         <tr><th scope="row">MSA-Read</th><td>Read speech — pronunciation, the training base</td><td class="hours">40 h</td><td><span class="tag tag--target">TARGET</span></td></tr>
         <tr><th scope="row">MSA-Conversation</th><td>Natural conversations, everyday and workplace</td><td class="hours">30 h</td><td><span class="tag tag--target">TARGET</span></td></tr>
         <tr><th scope="row">MSA-Domain</th><td>Professional and technical vocabulary in context</td><td class="hours">20 h</td><td><span class="tag tag--target">TARGET</span></td></tr>
-        <tr><th scope="row">MSA-Eval</th><td>Independent evaluation</td><td class="hours">held out</td><td><span class="tag tag--fact">NEVER TRAINED</span></td></tr>
+        <tr><th scope="row">MSA-Eval</th><td>Independent evaluation</td><td class="hours">held out</td><td><span class="stamp stamp--row">HELD OUT</span></td></tr>
       </tbody>
     </table>
     <div class="governance">
@@ -283,34 +230,54 @@
       <p><i aria-hidden="true"></i>Every contributor compensated, at rates set with local advisors.</p>
       <p><i aria-hidden="true"></i>Every transcript verbatim first, normalized second. The original is never overwritten.</p>
     </div>
-    <p class="varieties-intro">Sixteen varieties are the starting map — validated with Malagasy linguists, never treated as a final classification. Speakers declare their own:</p>
+    <p class="constellation-intro">Sixteen varieties form the starting map — validated with Malagasy linguists, never a final classification. Interrogate the record yourself:</p>
     <ul class="varieties" aria-label="Research varieties">
-      <li>Merina</li><li>Betsileo</li><li>Betsimisaraka</li><li>Sihanaka</li><li>Bezanozano</li><li>Tsimihety</li><li>Antankarana</li><li>Sakalava</li><li>Antandroy</li><li>Mahafaly</li><li>Vezo</li><li>Bara</li><li>Antaimoro</li><li>Antaisaka</li><li>Antanosy</li><li>Zafisoro</li>
+      <li><button class="var" type="button">Merina</button></li>
+      <li><button class="var" type="button">Betsileo</button></li>
+      <li><button class="var" type="button">Betsimisaraka</button></li>
+      <li><button class="var" type="button">Sihanaka</button></li>
+      <li><button class="var" type="button">Bezanozano</button></li>
+      <li><button class="var" type="button">Tsimihety</button></li>
+      <li><button class="var" type="button">Antankarana</button></li>
+      <li><button class="var" type="button">Sakalava</button></li>
+      <li><button class="var" type="button">Antandroy</button></li>
+      <li><button class="var" type="button">Mahafaly</button></li>
+      <li><button class="var" type="button">Vezo</button></li>
+      <li><button class="var" type="button">Bara</button></li>
+      <li><button class="var" type="button">Antaimoro</button></li>
+      <li><button class="var" type="button">Antaisaka</button></li>
+      <li><button class="var" type="button">Antanosy</button></li>
+      <li><button class="var" type="button">Zafisoro</button></li>
     </ul>
+    <div class="field-note" aria-live="polite">
+      <p id="fieldNote">Select a variety to interrogate the record.</p>
+      <p class="ping-count" id="pingCount"></p>
+    </div>
     <p class="afterline">Ninety hours is a target, not an achievement — tracked in the founder dashboard, in public, honestly. <a class="inline-link" href="https://github.com/kael-tombo/MLI/blob/main/docs/03-malagasy-language-research-blueprint.md">Read the research blueprint.</a></p>
   </div>
 </section>
 
-<!-- ============ BENCHMARK ============ -->
-<section id="bench" class="section section--night">
-  <div class="band">
-    <div class="container band__inner">
-      <h2>MVI-BENCH — we measure before we claim</h2>
-      <span class="band__note">held out · versioned · never trained on</span>
-    </div>
-  </div>
-  <div class="container section__body">
-    <p class="lead lead--ondark">A proprietary benchmark for the whole ecosystem. If a number about Malagasy AI appears anywhere with MLI's name on it, it traces back to a run of this.</p>
-    <div class="fams">
-      <div class="fam"><h3>Speech</h3><p>WER · CER · per-variety breakdown · code-switching · noise · names and numbers</p></div>
-      <div class="fam"><h3>Voice</h3><p>native-listener MOS · intelligibility · naturalness · prosody · domain-term accuracy</p></div>
-      <div class="fam"><h3>Text</h3><p>retrieval recall · normalization fidelity · language identification · terminology</p></div>
-      <div class="fam"><h3>Conversation</h3><p>answer correctness · groundedness · context retention · hallucination rate</p></div>
-      <div class="fam"><h3>Agent</h3><p>task completion · tool correctness · authorization compliance · escalation quality</p></div>
-      <div class="fam"><h3>Production</h3><p>latency P50/P95 · throughput · error rate · cost per interaction</p></div>
-    </div>
+<!-- ============ SHEET 06 — the bench ============ -->
+<section id="bench" class="sheet" data-sheet="06">
+  <div class="container">
+    <header class="sheet-head">
+      <p class="sheet-index"><span class="sheet-no">Sheet 06 / 08</span><span class="sheet-title-inline">MVI-BENCH</span><span class="sheet-rev">held out · never trained on</span></p>
+      <h2 class="sheet-title">We measure before we claim.</h2>
+      <p class="sheet-sub">If a number about Malagasy AI appears anywhere with MLI's name on it, it traces back to a run of this. Six families, each with its own release gate.</p>
+    </header>
+    <table class="spec-table">
+      <thead><tr><th>Family</th><th>What it measures</th><th>Release gate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Speech</th><td>WER · CER · per-variety · code-switching · noise · names and numbers</td><td>WER ≤ 30% conversational, ≤ 15% read, on held-out MSA-Eval <span class="tag tag--target">TARGET</span></td></tr>
+        <tr><th scope="row">Voice</th><td>native-listener MOS · intelligibility · naturalness · prosody · domain terms</td><td>intelligibility ≥ 90%, MOS ≥ 3.5 with ≥ 10 native listeners <span class="tag tag--target">TARGET</span></td></tr>
+        <tr><th scope="row">Text</th><td>retrieval recall · normalization fidelity · language ID · terminology</td><td>retrieval recall +10% versus baseline embedders <span class="tag tag--target">TARGET</span></td></tr>
+        <tr><th scope="row">Conversation</th><td>answer correctness · groundedness · context retention · hallucination rate</td><td>groundedness ≥ 95%, hallucination ≤ 5% on the answerable set <span class="tag tag--target">TARGET</span></td></tr>
+        <tr><th scope="row">Agent</th><td>task completion · tool correctness · authorization compliance · escalation</td><td>100% of tested writes authorized, confirmed, audited <span class="tag tag--fact">HARD RULE</span></td></tr>
+        <tr><th scope="row">Production</th><td>latency P50/P95 · throughput · error rate · cost per interaction</td><td>first audible answer P50 &lt; 1.5 s <span class="tag tag--target">TARGET</span></td></tr>
+      </tbody>
+    </table>
     <div class="latency">
-      <p class="latency__title">Voice that feels conversational — provisional stretch targets</p>
+      <p class="latency__title">The voice loop — provisional stretch targets</p>
       <div class="latency__grid">
         <div><span class="latency__val">&lt;300 ms</span><span class="latency__lab">ASR partial update</span></div>
         <div><span class="latency__val">&lt;500 ms</span><span class="latency__lab">final transcript after endpoint</span></div>
@@ -318,37 +285,36 @@
         <div><span class="latency__val">&lt;250 ms</span><span class="latency__lab">TTS first audio</span></div>
         <div><span class="latency__val">&lt;1.5 s</span><span class="latency__lab">first audible answer, P50</span></div>
       </div>
-      <p class="latency__note"><span class="tag tag--target tag--ondark">TARGETS</span> The pipeline is measured before it is optimized. Two hundred evaluation scenarios are planned — everyday speech, regional vocabulary, code-switching, safety and authorization edges — and every release passes linguistic, product, security, reliability, and commercial gates.</p>
+      <p class="latency__note">Measured before optimized. 200+ evaluation scenarios planned — everyday speech, regional vocabulary, code-switching, safety and authorization edges.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ ROADMAP ============ -->
-<section id="roadmap" class="section section--rice">
-  <div class="band">
-    <div class="container band__inner">
-      <h2>Built in phases, judged at gates</h2>
-      <span class="band__note">targets, not forecasts</span>
-    </div>
-  </div>
-  <div class="container section__body">
+<!-- ============ SHEET 07 — schedule ============ -->
+<section id="roadmap" class="sheet" data-sheet="07">
+  <div class="container">
+    <header class="sheet-head">
+      <p class="sheet-index"><span class="sheet-no">Sheet 07 / 08</span><span class="sheet-title-inline">Phases and gates</span><span class="sheet-rev">targets, not forecasts</span></p>
+      <h2 class="sheet-title">Built in phases, judged at gates.</h2>
+      <p class="sheet-sub">Every phase ends at a written gate. A gate that fails is recorded, not quietly lowered.</p>
+    </header>
     <div class="phases">
       <div class="phase">
         <p class="phase__no">Phase 0 · days 1–30</p>
         <h3>Foundation</h3>
-        <ul><li>Governance and consent framework live</li><li>First consented recordings and zero-shot baselines</li><li>End-to-end voice prototype</li><li>First design-partner conversations</li></ul>
+        <ul><li>Governance and consent framework live</li><li>First consented recordings, zero-shot baselines</li><li>End-to-end voice prototype</li><li>First design-partner conversations</li></ul>
         <p class="phase__gate">Gate: week-4 decisions, in writing</p>
       </div>
       <div class="phase">
         <p class="phase__no">Phase 1 · months 2–4</p>
         <h3>Prove speech intelligence</h3>
-        <ul><li>Validated corpus grows</li><li>Reproducible ASR comparisons</li><li>TTS baseline with native listeners</li><li>Speech APIs and regional methodology</li></ul>
+        <ul><li>Validated corpus grows</li><li>Reproducible ASR comparisons</li><li>TTS baseline with native listeners</li><li>Speech APIs, regional methodology</li></ul>
         <p class="phase__gate">Gate: fine-tune quality thresholds</p>
       </div>
       <div class="phase">
         <p class="phase__no">Phase 2 · months 5–6</p>
         <h3>First useful application</h3>
-        <ul><li>Voice &amp; Knowledge Agent</li><li>One approved knowledge base</li><li>Streaming conversation with escalation</li><li>First controlled pilot</li></ul>
+        <ul><li>Voice &amp; Knowledge Agent</li><li>One approved knowledge base</li><li>Streaming conversation, escalation</li><li>First controlled pilot</li></ul>
         <p class="phase__gate">Gate: pilot success metrics</p>
       </div>
       <div class="phase">
@@ -360,22 +326,20 @@
       <div class="phase">
         <p class="phase__no">Phase 4 · months 10–12</p>
         <h3>Establish the platform</h3>
-        <ul><li>Reusable language services</li><li>Developer APIs and Studio foundations</li><li>Enterprise customers</li><li>Sustainable inference economics</li></ul>
+        <ul><li>Reusable language services</li><li>Developer APIs, Studio foundations</li><li>Enterprise customers</li><li>Sustainable inference economics</li></ul>
         <p class="phase__gate">Gate: earned, before any expansion</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ CHARTER ============ -->
-<section id="charter" class="section section--rice section--flush">
-  <div class="band">
-    <div class="container band__inner">
-      <h2>The charter — ten non-negotiables</h2>
-      <span class="band__note">amendable only through the decision log</span>
-    </div>
-  </div>
-  <div class="container section__body">
+<!-- ============ SHEET 08 — charter & invitation ============ -->
+<section id="charter" class="sheet sheet--night" data-sheet="08">
+  <div class="container">
+    <header class="sheet-head">
+      <p class="sheet-index"><span class="sheet-no">Sheet 08 / 08</span><span class="sheet-title-inline">The charter</span><span class="sheet-rev">amendable only through the decision log</span></p>
+      <h2 class="sheet-title">Ten non-negotiables.</h2>
+    </header>
     <div class="rules">
       <div class="rule"><p class="rule__no">1</p><div><h3>Malagasy first</h3><p>No second language until the seven gates pass.</p></div></div>
       <div class="rule"><p class="rule__no">2</p><div><h3>Authenticity over multilingual claims</h3><p>A variety ships only with its own evaluation.</p></div></div>
@@ -388,14 +352,14 @@
       <div class="rule"><p class="rule__no">9</p><div><h3>Provider independence</h3><p>Swapping a model is configuration, not surgery.</p></div></div>
       <div class="rule"><p class="rule__no">10</p><div><h3>Humans stay in the loop</h3><p>Consequential actions confirmed; sensitive work escalated; everything audited.</p></div></div>
     </div>
-    <div class="cta">
-      <p class="cta__line">Built with Malagasy speakers — not merely for them.</p>
-      <p class="cta__sub">The founding blueprint is ten documents: strategy, verified market research, language design, architecture, roadmap, experiments, business plan, a 30-day execution plan, and a decision dashboard. Every claim labeled. Every source cited.</p>
-      <div class="cta__actions">
+    <div class="invite">
+      <p class="invite__line">Built with Malagasy speakers — not merely for them.</p>
+      <p class="invite__sub">The founding blueprint is ten documents: strategy, verified market research, language design, architecture, roadmap, experiments, business plan, a 30-day execution plan, and a decision dashboard. Every claim labeled. Every source cited.</p>
+      <div class="invite__actions">
         <a class="btn btn--solid" href="https://github.com/kael-tombo/MLI">Open the blueprint on GitHub</a>
-        <a class="btn btn--ghost btn--ondark" href="https://github.com/kael-tombo/MLI/blob/main/docs/01-vision-and-strategic-charter.md">Start with the charter</a>
+        <a class="btn btn--ghost" href="https://github.com/kael-tombo/MLI/blob/main/docs/01-vision-and-strategic-charter.md">Start with the charter</a>
       </div>
-      <p class="cta__invite">Linguists, native speakers, and design partners — the door is open from day one. Watch the repository.</p>
+      <p class="invite__cta">Linguists, native speakers, and design partners — the door is open from day one. Watch the repository.</p>
     </div>
   </div>
 </section>
