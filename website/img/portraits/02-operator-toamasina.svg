@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="A port operator · Toamasina">
+  <defs>
+    <clipPath id="plateClip"><path d="M 46 556 L 46 210 A 194 194 0 0 1 434 210 L 434 556 Z"/></clipPath>
+    <clipPath id="headClip"><path d="M 245 118
+  C 210 118 184 145 180 182
+  C 176 216 186 250 194 274
+  C 198 286 202 296 206 306
+  C 230 318 262 322 292 316
+  C 306 312 314 308 316 302
+  C 322 300 328 296 330 291
+  C 326 287 323 285 325 282
+  C 330 280 333 277 330 274
+  C 326 272 324 269 327 267
+  C 333 264 335 259 337 255
+  C 339 251 343 248 344 244
+  C 345 240 341 236 335 234
+  C 329 232 327 225 329 219
+  C 331 213 327 205 322 200
+  C 317 194 315 181 309 169
+  C 298 144 272 120 245 118 Z"/></clipPath>
+    <clipPath id="torsoClip"><path d="M 216 344
+  C 160 360 104 396 84 444
+  C 70 480 62 528 60 600
+  L 420 600
+  C 418 528 412 476 396 440
+  C 370 396 330 366 288 344 Z"/></clipPath>
+  </defs>
+
+  <path d="M 46 556 L 46 210 A 194 194 0 0 1 434 210 L 434 556 Z" fill="#F5F0E4"/>
+  <g clip-path="url(#plateClip)">
+    <g opacity="0.05" stroke="#201C15" stroke-width="1">
+      <line x1="0" y1="90" x2="480" y2="90"/>
+      <line x1="0" y1="150" x2="480" y2="150"/>
+      <line x1="0" y1="210" x2="480" y2="210"/>
+      <line x1="0" y1="270" x2="480" y2="270"/>
+      <line x1="0" y1="330" x2="480" y2="330"/>
+      <line x1="0" y1="390" x2="480" y2="390"/>
+      <line x1="0" y1="450" x2="480" y2="450"/>
+      <line x1="0" y1="510" x2="480" y2="510"/>
+      <line x1="90" y1="0" x2="90" y2="600"/>
+      <line x1="150" y1="0" x2="150" y2="600"/>
+      <line x1="210" y1="0" x2="210" y2="600"/>
+      <line x1="270" y1="0" x2="270" y2="600"/>
+      <line x1="330" y1="0" x2="330" y2="600"/>
+      <line x1="390" y1="0" x2="390" y2="600"/>
+    </g>
+
+    <circle cx="356" cy="168" r="62" fill="#D9A441" opacity="0.5"/>
+    <circle cx="356" cy="168" r="62" fill="none" stroke="#201C15" stroke-width="1" opacity="0.25"/>
+<line x1="30" y1="452" x2="450" y2="452" stroke="#201C15" stroke-width="1.5" opacity="0.35"/>
+
+      <g fill="none" stroke="#201C15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.42">
+        <path d="M84 452 L84 300 L172 300 M84 316 L150 316 M150 316 L150 340"/>
+        <path d="M110 452 L110 330 M126 452 L126 330"/>
+        <path d="M96 300 L96 268 M170 300 L170 286"/>
+        <path d="M300 452 L300 336 L356 336 M300 350 L344 350"/>
+        <path d="M40 470 C110 462 170 478 240 470 C310 462 380 478 442 470"/>
+        <path d="M40 494 C110 486 170 502 240 494 C310 486 380 502 442 494"/>
+        <rect x="330" y="404" width="46" height="20"/>
+        <rect x="330" y="428" width="46" height="20"/>
+      </g>
+
+  <path d="M 216 344
+  C 160 360 104 396 84 444
+  C 70 480 62 528 60 600
+  L 420 600
+  C 418 528 412 476 396 440
+  C 370 396 330 366 288 344 Z" fill="#10271D" stroke="#201C15" stroke-width="2.5"/>
+  <path d="M 216 292 L 216 356
+  C 238 366 268 366 288 356
+  L 288 292 Z" fill="#9C6239" stroke="#201C15" stroke-width="2.5"/>
+  <path d="M 245 118
+  C 210 118 184 145 180 182
+  C 176 216 186 250 194 274
+  C 198 286 202 296 206 306
+  C 230 318 262 322 292 316
+  C 306 312 314 308 316 302
+  C 322 300 328 296 330 291
+  C 326 287 323 285 325 282
+  C 330 280 333 277 330 274
+  C 326 272 324 269 327 267
+  C 333 264 335 259 337 255
+  C 339 251 343 248 344 244
+  C 345 240 341 236 335 234
+  C 329 232 327 225 329 219
+  C 331 213 327 205 322 200
+  C 317 194 315 181 309 169
+  C 298 144 272 120 245 118 Z" fill="#9C6239" stroke="#201C15" stroke-width="2.5"/>
+  <g fill="none" stroke="#F5F0E4" stroke-linecap="round">
+    <path d="M 286 196 C 293 191 304 192 311 198" stroke-width="2.6"/>
+    <path d="M 289 209 C 294 204 303 204 309 208 C 304 214 295 215 289 210 Z" fill="#F5F0E4" stroke-width="1.8"/>
+    <circle cx="303" cy="209" r="2.8" fill="#201C15" stroke="none"/>
+    <path d="M 289 210 C 295 213 303 213 309 209" stroke-width="1.3" opacity="0.75"/>
+    <path d="M 328 249 C 332 248 335 250 334 253" stroke-width="2.2"/>
+    <path d="M 333 236 C 337 240 338 245 336 247" stroke-width="1.8" opacity="0.5"/>
+    <path d="M 233 213 C 229 219 229 228 233 233" stroke-width="2" opacity="0.85"/>
+    <path d="M 316 279 C 321 277 326 278 329 281" stroke-width="2.2"/>
+    <path d="M 315 284 C 320 283 324 284 327 286" stroke-width="1.8" opacity="0.55"/>
+  </g>
+  
+
+    <path d="M 309 172
+      C 299 145 273 119 245 118
+      C 210 118 184 145 180 182
+      C 176 216 186 250 194 274
+      C 198 286 202 296 206 306
+      C 209 292 211 276 209 258
+      C 206 232 205 204 211 184
+      C 219 157 239 147 259 149
+      C 283 151 298 165 302 186 Z"
+      fill="#201C15" stroke="#201C15" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="186" cy="172" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="180" cy="198" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="182" cy="226" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="188" cy="252" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="197" cy="276" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="207" cy="140" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="226" cy="126" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="250" cy="120" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="274" cy="126" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="293" cy="142" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="302" cy="162" r="12" fill="#201C15" stroke="#201C15" stroke-width="2"/>
+    <circle cx="206" cy="170" r="4" fill="none" stroke="#F5F0E4" stroke-width="1.2" opacity="0.3"/>
+    <circle cx="214" cy="200" r="4" fill="none" stroke="#F5F0E4" stroke-width="1.2" opacity="0.3"/>
+    <circle cx="222" cy="232" r="4" fill="none" stroke="#F5F0E4" stroke-width="1.2" opacity="0.3"/>
+    <circle cx="236" cy="158" r="4" fill="none" stroke="#F5F0E4" stroke-width="1.2" opacity="0.3"/>
+    <circle cx="252" cy="140" r="4" fill="none" stroke="#F5F0E4" stroke-width="1.2" opacity="0.3"/>
+    <circle cx="272" cy="148" r="4" fill="none" stroke="#F5F0E4" stroke-width="1.2" opacity="0.3"/>
+
+    <path d="M 176 168 C 178 124 204 96 244 96 C 284 96 310 124 312 168 Z" fill="#D9A441" stroke="#201C15" stroke-width="2.5"/>
+    <path d="M 168 168 C 168 158 184 152 202 152 L 300 152 C 318 152 332 158 332 168 C 332 178 316 184 300 184 L 202 184 C 184 184 168 178 168 168 Z" fill="#D9A441" stroke="#201C15" stroke-width="2.5"/>
+    <path d="M 244 96 L 244 152" stroke="#201C15" stroke-width="2" opacity="0.5"/>
+    <path d="M 196 164 L 304 164" stroke="#B23B16" stroke-width="6"/>
+
+    <g clip-path="url(#torsoClip)">
+      <path d="M 84 444 C 110 400 160 368 216 352 L 246 600 L 60 600 Z" fill="#D9A441"/>
+      <path d="M 396 440 C 368 398 330 368 288 352 L 258 600 L 420 600 Z" fill="#D9A441"/>
+      <g stroke="#F5F0E4" stroke-width="10">
+        <path d="M 150 380 L 190 600"/>
+        <path d="M 350 380 L 320 600"/>
+      </g>
+      <g stroke="#201C15" stroke-width="2" stroke-dasharray="10 10" opacity="0.65">
+        <path d="M 150 380 L 190 600"/>
+        <path d="M 350 380 L 320 600"/>
+      </g>
+    </g>
+
+    <g>
+      <rect x="322" y="470" width="58" height="86" rx="8" fill="#10271D" stroke="#201C15" stroke-width="2.5"/>
+      <rect x="332" y="482" width="38" height="26" fill="#F5F0E4" stroke="#201C15" stroke-width="1.5"/>
+      <path d="M 340 528 L 354 528 M 340 538 L 362 538" stroke="#D9A441" stroke-width="3"/>
+      <path d="M 340 470 L 330 436" stroke="#201C15" stroke-width="3"/>
+      <circle cx="330" cy="434" r="4" fill="#201C15"/>
+    </g>
+
+  </g>
+  <path d="M 46 556 L 46 210 A 194 194 0 0 1 434 210 L 434 556 Z" fill="none" stroke="#201C15" stroke-width="2.5"/>
+  <path d="M 46 556 L 46 210 A 194 194 0 0 1 434 210 L 434 556 Z" fill="none" stroke="#201C15" stroke-width="0.8" transform="translate(240 210) scale(0.972) translate(-240 -210)"/>
+  <g stroke="#201C15" stroke-width="2">
+    <line x1="46" y1="556" x2="434" y2="556"/>
+    <line x1="46" y1="566" x2="434" y2="566"/>
+  </g>
+  <g fill="#201C15">
+    <rect x="76" y="571" width="18" height="2.5"/>
+    <rect x="140" y="571" width="18" height="2.5"/>
+    <rect x="204" y="571" width="18" height="2.5"/>
+    <rect x="268" y="571" width="18" height="2.5"/>
+    <rect x="332" y="571" width="18" height="2.5"/>
+    <rect x="396" y="571" width="18" height="2.5"/>
+  </g>
+</svg>

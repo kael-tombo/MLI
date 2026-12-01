@@ -10,9 +10,11 @@ of a language that machines cannot yet hear.
 
 ```
 website/
-├── index.html    # cover + eight sheets, no build step
+├── index.html    # cover + nine sheets, no build step
 ├── styles.css    # chart paper, drafting grid, ledger & spec-sheet styling
 ├── main.js       # hero trace, rail recorder, sheet index, variety constellation
+├── img/portraits # eight hand-authored SVG portrait plates (Sheet 03)
+├── tools/        # portrait-plate generator (not needed to serve the site)
 ├── favicon.svg
 └── README.md
 ```
@@ -24,13 +26,33 @@ website/
 | Cover | The greeting — `Salama.` spoken once as a signal burst, paired with the proverb *"Ny teny toy ny atody: raha foy manana elatra"* |
 | 01 | The measured zero — an audited ledger of four verified numbers, each source-linked |
 | 02 | **Ny Hasin’ny Teny (The Sacred Weight of the Word)** — six foundational cultural concepts (*Fihavanana*, *Kabary*, *Ohabolana & Hainteny*, *Hasina & Fanahy*, *Azafady / Tsiny & Tody*, *Lamba*), the four classical movements of a *kabary* mapped to agent governance, Rado's 1994 address to the Akademia Malagasy, and Madagascar's four UNESCO intangible heritage inscriptions |
-| 03 | Voices — eight future utterances across the island (Alaotra, Toamasina, Tolagnaro, Antananarivo, Fianarantsoa, Antsirabe…), set in the dark like a libretto |
+| 03 | **One language, every voice** — eight linocut portrait plates of the speakers this infrastructure must serve, spanning highlands, east coast, far south, and north; five women and three men; ages sixteen to seventy; a wheelchair user at the keyboard; each paired with an everyday utterance. A diversity legend records the dimensions and a provenance note states plainly that these are illustrations, not photographs or customers |
 | 04 | Rules we can audit — seven articles, with the FACT/EST/HYP/TBD vocabulary |
 | 05 | Six systems — one stack, each capability behind a contract |
 | 06 | The Speech Atlas — corpus table plus the interactive variety constellation: ping any of the sixteen varieties to see its living cultural landscape and the honest record (0 open hours today) |
 | 07 | MVI-BENCH — a spec sheet: six families, each with its release gate |
 | 08 | Schedule — phases with written gates |
 | 09 | Charter & invitation — ten non-negotiables; every sheet opened by a traditional *ohabolana* |
+
+## Portrait plates (Sheet 03)
+
+The eight plates are original vector illustrations, not stock art or photographs. They are
+generated from a single script so the whole suite stays consistent in palette, line weight,
+and plate framing:
+
+```
+node website/tools/generate-portraits.mjs
+```
+
+Each plate is a two-colour linocut-style drawing on cream paper (ink linework, one
+laterite-red garment accent, a vanilla-gold detail), set in an arched drafting frame with a
+landscape glyph that locates the speaker. Output is plain SVG in `img/portraits/`; the site
+uses them directly with no build step and no external image requests.
+
+They are deliberately captioned as **illustrations**: no person shown is a contributor,
+employee, or customer, and the provenance note under the grid says so. If the Atlas
+publishes real contributor portraits later, they must come with written consent and a
+separate naming policy.
 
 ## The living margin (desktop ≥ 1080px)
 
