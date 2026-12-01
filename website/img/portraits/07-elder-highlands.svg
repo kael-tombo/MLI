@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="An elder · the Highlands">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="An elder · the Highlands">
   <defs>
     <clipPath id="plateClip"><path d="M 46 556 L 46 210 A 194 194 0 0 1 434 210 L 434 556 Z"/></clipPath>
     <clipPath id="headClip"><path d="M 245 118

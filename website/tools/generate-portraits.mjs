@@ -1,7 +1,7 @@
 /**
  * MLI — portrait plate generator
  * ------------------------------------------------------------------
- * Produces the eight linocut-style portrait plates used on Sheet 03
+ * Produces the twelve linocut-style portrait plates used on Sheet 03
  * ("One language, every voice"). Hand-authored vector art, no
  * external assets, no build step required by the site — run this
  * only when the plates need to change:
@@ -28,6 +28,7 @@ const C = {
   night: "#10271D",
   laterite: "#B23B16",
   vanilla: "#D9A441",
+  leaf: "#4F8A63",
   cream: "#F5F0E4",
   white: "#EDE6D6",
 };
@@ -78,6 +79,13 @@ function sun(cx = 356, cy = 168, r = 62) {
 
 function ground(y = 452) {
   return `<line x1="30" y1="${y}" x2="450" y2="${y}" stroke="${C.ink}" stroke-width="1.5" opacity="0.35"/>`;
+}
+
+function baobabTree(x, y, s, opacity = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${opacity}" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 0 0 L 0 -80 C 0 -96 10 -104 20 -108 M 0 -60 C -14 -70 -26 -80 -34 -96 M 0 -48 C 14 -60 28 -72 36 -90 M 0 -80 C -6 -96 -8 -108 -6 -120"/>
+    <path d="M -34 -96 C -42 -108 -46 -118 -46 -128 M 36 -90 C 44 -102 48 -112 48 -122 M -6 -120 C -8 -132 -6 -142 -2 -150"/>
+  </g>`;
 }
 
 function glyphs(kind) {
@@ -152,6 +160,54 @@ function glyphs(kind) {
         <path d="M40 452 C110 444 176 460 246 452 C312 444 382 460 444 452"/>
         <path d="M382 452 L382 372 C382 356 392 348 402 344 M382 392 C368 382 356 372 348 356 M382 404 C396 392 410 380 418 362 M382 372 C376 356 374 344 376 332"/>
         <path d="M348 356 C340 344 336 334 336 324 M418 362 C426 350 430 340 430 330 M376 332 C374 320 376 310 380 302"/>
+      </g>`,
+    /* South-west lagoon: pirogue, lateen sail, reef water */
+    lagoon: `
+      <g ${s}>
+        <path d="M 40 470 C 110 462 170 478 240 470 C 310 462 380 478 442 470"/>
+        <path d="M 40 494 C 110 486 170 502 240 494 C 310 486 380 502 442 494"/>
+        <path d="M 40 518 C 110 510 170 526 240 518 C 310 510 380 526 442 518"/>
+        <path d="M 326 442 C 348 456 400 456 432 436 L 420 428 C 392 440 350 440 334 430 Z"/>
+        <path d="M 370 306 L 370 432 M 370 318 L 426 428 L 370 428"/>
+        <path d="M 336 450 L 330 466 M 424 444 L 432 458"/>
+        <path d="M 54 486 C 64 478 78 478 88 486 C 78 494 64 494 54 486 Z"/>
+        <path d="M 88 486 L 98 480 L 98 492 Z"/>
+      </g>`,
+    /* Androy: spiny Didierea, sisal rosette, thorn scrub */
+    thicket: `
+      <g ${s}>
+        <path d="M 40 452 C 110 444 176 460 246 452 C 312 444 382 460 442 452"/>
+        <path d="M 84 452 L 84 356 M 84 386 L 66 370 M 84 408 L 102 392 M 84 430 L 68 416"/>
+        <path d="M 92 452 L 92 392 M 92 414 L 106 404"/>
+        <path d="M 386 452 L 386 344 M 386 376 L 368 358 M 386 400 L 404 382 M 386 424 L 370 410"/>
+        <path d="M 396 452 L 396 384 M 396 406 L 412 392"/>
+        <path d="M 120 452 C 128 424 146 414 164 420 C 158 438 144 450 120 452 Z"/>
+        <path d="M 128 444 L 146 428 M 138 448 L 154 434"/>
+        <g stroke-width="1.6">
+          <path d="M 70 386 L 76 380 M 96 398 L 102 392 M 374 372 L 380 366 M 406 396 L 412 390"/>
+        </g>
+      </g>`,
+    /* West coast: the baobab avenue, road, and afternoon light */
+    baobabAvenue: `
+      <g ${s}>
+        <path d="M 40 536 L 220 452 M 440 536 L 260 452"/>
+        <path d="M 160 504 L 190 484 M 240 504 L 270 484"/>
+        ${baobabTree(96, 470, 0.92, 0.9)}
+        ${baobabTree(306, 466, 0.62, 0.8)}
+        ${baobabTree(402, 462, 0.42, 0.7)}
+        <path d="M 40 470 C 110 462 176 478 246 470 C 312 462 382 478 442 470"/>
+      </g>`,
+    /* Nosy Be: shophouse, awning, crates, hanging scale */
+    shopfront: `
+      <g ${s}>
+        <path d="M 44 452 L 44 338 L 170 338 L 170 452"/>
+        <path d="M 36 338 L 178 338 L 164 318 L 50 318 Z"/>
+        <path d="M 56 338 L 56 452 M 74 338 L 74 452 M 92 338 L 92 452 M 110 338 L 110 452 M 128 338 L 128 452 M 146 338 L 146 452 M 164 338 L 164 452" stroke-width="1.2"/>
+        <path d="M 82 452 L 82 396 L 132 396 L 132 452"/>
+        <path d="M 56 360 L 70 360 L 70 382 L 56 382 Z"/>
+        <path d="M 330 452 L 330 410 L 410 410 L 410 452 Z M 330 428 L 410 428 M 370 410 L 370 452"/>
+        <path d="M 352 330 L 352 382 M 330 382 L 418 382 M 336 382 L 330 402 L 348 402 Z M 412 382 L 406 402 L 424 402 Z"/>
+        <path d="M 40 472 C 110 464 176 480 246 472 C 312 464 382 480 442 472"/>
       </g>`,
   };
   return g[kind] || "";
@@ -288,6 +344,14 @@ function hairBraids(color) {
     </g>`;
 }
 
+function hairBun(color) {
+  return `
+    ${hairShort(color)}
+    <circle cx="190" cy="146" r="27" fill="${color}" stroke="${C.ink}" stroke-width="2.4"/>
+    <path d="M 176 146 C 182 135 199 133 205 144 C 209 153 199 161 189 158" fill="none" stroke="${C.paper}" stroke-width="1.7" opacity="0.3"/>
+    <path d="M 205 160 C 214 170 218 182 218 194" fill="none" stroke="${C.paper}" stroke-width="1.6" opacity="0.24"/>`;
+}
+
 function headwrap(color) {
   return `
     <path d="M 309 176
@@ -396,6 +460,19 @@ function apron() {
     </g>`;
 }
 
+function shawl(fill, border) {
+  return `
+    <g clip-path="url(#torsoClip)">
+      <path d="M 216 344 C 250 368 282 404 296 448 L 334 600 L 206 600 L 168 448 Z" fill="${fill}" stroke="${C.ink}" stroke-width="2"/>
+      <g stroke="${border}" stroke-width="3" opacity="0.9">
+        <path d="M 210 380 L 250 600"/>
+        <path d="M 240 372 L 286 600"/>
+      </g>
+      <path d="M 296 448 L 334 600" stroke="${border}" stroke-width="6"/>
+      <path d="M 174 460 L 206 600" stroke="${border}" stroke-width="2" opacity="0.7"/>
+    </g>`;
+}
+
 function schoolUniform() {
   return `
     <g clip-path="url(#torsoClip)">
@@ -471,6 +548,48 @@ const PROPS = {
         <path d="M 278 542 L 292 554 L 278 566"/>
         <path d="M 300 542 L 314 554 L 300 566"/>
       </g>
+    </g>`,
+  net: `
+    <g transform="translate(0 -18)" fill="none" stroke="${C.vanilla}" stroke-width="2.6" stroke-linecap="round">
+      <path d="M 334 470 C 330 520 350 560 380 574 C 410 560 430 520 426 470"/>
+      <path d="M 334 470 L 426 470"/>
+      <path d="M 346 486 L 414 486 M 352 504 L 408 504 M 358 522 L 402 522 M 364 540 L 396 540"/>
+      <path d="M 346 486 L 358 540 M 366 486 L 370 540 M 386 486 L 382 540 M 406 486 L 394 540" stroke-width="1.2"/>
+      <path d="M 362 516 C 372 506 390 506 398 516 C 390 526 372 526 362 516 Z" fill="${C.paper2}" stroke-width="1.8"/>
+      <circle cx="342" cy="470" r="5" fill="${C.cream}" stroke-width="1.6"/>
+      <circle cx="418" cy="470" r="5" fill="${C.cream}" stroke-width="1.6"/>
+      <circle cx="380" cy="574" r="5" fill="${C.laterite}" stroke-width="1.6"/>
+    </g>`,
+  sisal: `
+    <g transform="translate(0 -14)">
+      <g fill="${C.leaf}" stroke="${C.ink}" stroke-width="2">
+        <path d="M 368 566 C 348 520 340 474 348 440 C 356 470 362 512 372 548 Z"/>
+        <path d="M 372 566 C 366 510 370 466 386 432 C 388 472 382 518 378 552 Z"/>
+        <path d="M 376 566 C 386 520 402 484 424 462 C 418 500 402 534 384 558 Z"/>
+        <path d="M 364 566 C 346 536 330 512 314 500 C 330 520 344 544 356 566 Z"/>
+      </g>
+      <g fill="none" stroke="${C.cream}" stroke-width="1.3" opacity="0.6">
+        <path d="M 356 552 C 357 512 362 482 369 456"/>
+        <path d="M 378 552 C 379 512 383 482 392 456"/>
+      </g>
+      <path d="M 344 556 L 394 556" stroke="${C.laterite}" stroke-width="7"/>
+    </g>`,
+  fish: `
+    <g>
+      <path d="M 352 500 C 372 476 408 476 428 500 C 408 524 372 524 352 500 Z" fill="${C.paper2}" stroke="${C.ink}" stroke-width="2.4"/>
+      <path d="M 352 500 L 334 486 L 338 500 L 334 514 Z" fill="${C.paper2}" stroke="${C.ink}" stroke-width="2.4"/>
+      <circle cx="412" cy="496" r="2.6" fill="${C.ink}"/>
+      <path d="M 376 492 C 388 488 400 490 408 496" fill="none" stroke="${C.laterite}" stroke-width="2"/>
+    </g>`,
+  ledger: `
+    <g>
+      <rect x="318" y="474" width="92" height="104" rx="4" fill="${C.cream}" stroke="${C.ink}" stroke-width="2.5" transform="rotate(-4 364 526)"/>
+      <rect x="318" y="474" width="14" height="104" fill="${C.laterite}" stroke="${C.ink}" stroke-width="2" transform="rotate(-4 364 526)"/>
+      <g transform="rotate(-4 364 526)" stroke="${C.ink}" stroke-width="1.4" opacity="0.5">
+        <path d="M 344 492 L 398 492 M 344 506 L 386 506 M 344 520 L 396 520 M 344 534 L 374 534"/>
+        <path d="M 380 492 L 380 546 M 344 546 L 404 546"/>
+      </g>
+      <path d="M 344 562 L 400 558" stroke="${C.ink}" stroke-width="3"/>
     </g>`,
 };
 
@@ -571,8 +690,62 @@ const FIGURES = [
     hairStyle: "coils",
     glyph: "baobab",
     props: ["laptop"],
-    extras: "glasses",
+    glasses: true,
     earring: true,
+  },
+  {
+    file: "09-fisher-vezo",
+    label: "A fisher · the Vezo coast",
+    skin: SKIN.deep,
+    hair: C.ink,
+    cloth: C.night,
+    hairStyle: "braids",
+    glyph: "lagoon",
+    props: ["net"],
+    extras: "lamba",
+    earring: true,
+  },
+  {
+    file: "10-sisal-androy",
+    label: "A sisal worker · the Androy",
+    skin: SKIN.sienna,
+    hair: C.ink,
+    cloth: C.paper2,
+    hairStyle: "short",
+    glyph: "thicket",
+    props: ["sisal"],
+    extras: "hat",
+  },
+  {
+    file: "11-trader-mahajanga",
+    label: "A fish trader · Mahajanga",
+    skin: SKIN.warm,
+    hair: C.ink,
+    cloth: C.night,
+    hairStyle: "bun",
+    glyph: "baobabAvenue",
+    props: ["fish"],
+    extras: "shawl",
+    shawlFill: C.vanilla,
+    shawlBorder: C.laterite,
+    earring: true,
+    flip: true,
+  },
+  {
+    file: "12-shopkeeper-nosybe",
+    label: "A shopkeeper · Nosy Be",
+    skin: SKIN.light,
+    hair: C.ink,
+    cloth: C.night,
+    hairStyle: "bun",
+    glyph: "shopfront",
+    props: ["ledger"],
+    extras: "shawl",
+    shawlFill: C.laterite,
+    shawlBorder: C.cream,
+    glasses: true,
+    earring: true,
+    flip: true,
   },
 ];
 
@@ -602,12 +775,14 @@ function baby() {
 
 function build(fig) {
   const parts = [];
-  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="${fig.label}">
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="${fig.label}">
   <defs>
     <clipPath id="plateClip"><path d="${arch}"/></clipPath>
     <clipPath id="headClip"><path d="${HEAD}"/></clipPath>
     <clipPath id="torsoClip"><path d="${TORSO}"/></clipPath>
   </defs>`);
+
+  if (fig.flip) parts.push(`<g transform="translate(480 0) scale(-1 1)">`);
 
   parts.push(plateFrame());
   parts.push(sun());
@@ -621,12 +796,15 @@ function build(fig) {
   if (fig.hairStyle === "coils") parts.push(hairCoils(fig.hair));
   if (fig.hairStyle === "puffs") parts.push(hairPuffs(fig.hair));
   if (fig.hairStyle === "braids") parts.push(hairBraids(fig.hair));
+  if (fig.hairStyle === "bun") parts.push(hairBun(fig.hair));
   if (fig.hairStyle === "wrap") parts.push(headwrap(C.laterite));
   if (fig.extras === "hardhat") parts.push(hardhat());
+  if (fig.extras === "hat") parts.push(strawHat());
 
   if (fig.extras === "lamba") parts.push(lamba());
   if (fig.extras === "apron") parts.push(apron());
   if (fig.extras === "uniform") parts.push(schoolUniform());
+  if (fig.extras === "shawl") parts.push(shawl(fig.shawlFill || C.vanilla, fig.shawlBorder || C.laterite));
   if (fig.extras === "hardhat" || fig.file.startsWith("02")) parts.push(vest());
   if (fig.extras !== "lamba" && fig.extras !== "apron" && fig.extras !== "uniform" && !fig.file.startsWith("02")) {
     parts.push(collar(fig.cloth));
@@ -635,12 +813,13 @@ function build(fig) {
   if (fig.extras === "baby") parts.push(baby());
   if (fig.hair === C.white) parts.push(beard());
   if (fig.file.startsWith("06")) parts.push(moustache());
-  if (fig.extras === "glasses") parts.push(glasses());
+  if (fig.glasses) parts.push(glasses());
 
   for (const p of fig.props) parts.push(PROPS[p]);
   if (fig.file.startsWith("08")) parts.push(wheelchair());
 
   parts.push(plateClose());
+  if (fig.flip) parts.push(`</g>`);
   parts.push(`</svg>`);
   return parts.join("\n");
 }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kael-tombo.github.io/MLI/sitemap.xml

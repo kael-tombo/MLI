@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="A farmer · Lake Alaotra">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="A farmer · Lake Alaotra">
   <defs>
     <clipPath id="plateClip"><path d="M 46 556 L 46 210 A 194 194 0 0 1 434 210 L 434 556 Z"/></clipPath>
     <clipPath id="headClip"><path d="M 245 118
@@ -137,7 +137,7 @@
       <path d="M 350 540 C 366 528 374 512 376 498"/>
       <path d="M 348 500 C 342 486 342 472 346 460"/>
     </g>
-    <g fill="undefined">
+    <g fill="#4F8A63">
       <path d="M 326 480 C 336 486 346 496 350 508 C 338 504 328 494 326 480 Z"/>
       <path d="M 376 498 C 366 504 356 512 350 522 C 362 520 372 510 376 498 Z"/>
     </g>

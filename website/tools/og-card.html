@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MLI — social card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F0E4; --cream:#F5F0E4; --cream-70:rgba(245,240,228,.72);
+    --night:#10271D; --night-2:#0B1F17; --laterite:#B23B16;
+    --vanilla:#D9A441; --rule:rgba(245,240,228,.18);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+  body{
+    position:relative; color:var(--cream);
+    font-family:"Archivo","Segoe UI",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 520px at 76% -12%, #1B4734 0%, var(--night) 58%, var(--night-2) 100%),
+      var(--night);
+  }
+  body::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(245,240,228,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,240,228,.045) 1px, transparent 1px);
+    background-size:28px 28px; pointer-events:none;
+  }
+  .bar{
+    position:absolute; top:42px; left:60px; right:60px;
+    display:flex; align-items:center; justify-content:space-between;
+    padding-bottom:18px; border-bottom:1px solid var(--rule);
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand svg{width:44px;height:44px;display:block}
+  .brand b{font-size:27px;letter-spacing:.01em;font-weight:800}
+  .brand span{font-size:15px;color:var(--cream-70);margin-left:2px}
+  .meta{font-family:"Space Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--vanilla);text-align:right}
+  .meta small{display:block;color:var(--cream-70);font-size:10.5px;letter-spacing:.08em;margin-top:6px}
+  .copy{position:absolute;left:60px;top:166px;width:700px}
+  .kicker{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--vanilla);margin:0 0 14px}
+  .salama{
+    font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+    font-size:138px;line-height:.9;margin:0 0 26px;color:var(--cream);letter-spacing:-.015em;
+  }
+  .salama i{color:var(--laterite);font-style:normal}
+  h1{font-size:52px;line-height:1.06;letter-spacing:-.02em;margin:0;font-weight:740;font-stretch:112%;max-width:15ch}
+  .facts{
+    position:absolute;left:60px;bottom:42px;right:60px;
+    display:flex;align-items:center;gap:16px;
+    font-family:"Space Mono",monospace;font-size:12.5px;color:var(--cream-70);
+    border-top:1px solid var(--rule);padding-top:18px;
+  }
+  .facts b{color:var(--cream);font-weight:700}
+  .facts .dot{width:5px;height:5px;background:var(--laterite);border-radius:50%}
+  .tag{
+    font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.08em;
+    border:1px solid rgba(143,211,174,.5);color:#8FD3AE;border-radius:3px;padding:2px 6px;
+  }
+  .plates{position:absolute;right:-26px;top:128px;width:500px;height:470px}
+  .plates figure{
+    position:absolute;margin:0;width:236px;background:var(--paper);
+    border:1px solid rgba(32,21,15,.35);box-shadow:0 18px 40px rgba(0,0,0,.42);
+  }
+  .plates img{display:block;width:100%;height:auto}
+  .plates figure:nth-child(1){left:0;top:74px;transform:rotate(-5deg)}
+  .plates figure:nth-child(2){left:120px;top:22px;transform:rotate(3deg);z-index:2}
+  .plates figure:nth-child(3){left:244px;top:92px;transform:rotate(7deg)}
+  .plate-note{
+    position:absolute;right:60px;bottom:86px;font-family:"Space Mono",monospace;
+    font-size:10px;letter-spacing:.14em;color:var(--cream-70);text-align:right;
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#B23B16"/><g stroke="#F5F0E4" stroke-width="5" stroke-linecap="round"><line x1="13" y1="27" x2="13" y2="37"/><line x1="22" y1="19" x2="22" y2="45"/><line x1="32" y1="25" x2="32" y2="39" stroke="#D9A441"/><line x1="42" y1="15" x2="42" y2="49"/><line x1="51" y1="28" x2="51" y2="36"/></g></svg>
+      <b>MLI</b><span>Malagasy Language Intelligence</span>
+    </div>
+    <div class="meta">FOUNDING BLUEPRINT · REV 1.0<small>ANTANANARIVO · 30 NOV 2026</small></div>
+  </div>
+
+  <div class="copy">
+    <p class="kicker">SHEET 00 · THE GREETING</p>
+    <p class="salama">Salama<i>.</i></p>
+    <h1>Intelligence should speak your language.</h1>
+  </div>
+
+  <div class="plates" aria-hidden="true">
+    <figure><img src="../img/portraits/01-farmer-aloatra.svg" alt=""></figure>
+    <figure><img src="../img/portraits/09-fisher-vezo.svg" alt=""></figure>
+    <figure><img src="../img/portraits/10-sisal-androy.svg" alt=""></figure>
+  </div>
+  <p class="plate-note">SHEET 03 · TWELVE VOICES</p>
+
+  <div class="facts">
+    <span class="tag">FACT</span><span><b>0</b> validated hours in Common Voice</span>
+    <span class="dot"></span><span><b>60</b> documented varieties</span>
+    <span class="dot"></span><span class="tag">EST</span><span><b>≈25 million</b> speakers</span>
+  </div>
+</body>
+</html>

@@ -2,7 +2,7 @@
    1. Hero trace — the greeting signal: speaks once, idles, follows the pointer.
    2. Rail — a strip-chart recorder in the margin: fed by scroll energy,
       pointer presence, and variety pings.
-   3. Sheet index — live section indicator (03 / 08).
+   3. Sheet index — live section indicator (03 / 09).
    4. Constellation — interrogate the sixteen varieties; each answers with silence.
    5. Header state, mobile menu, single-open system rows.
    No dependencies. prefers-reduced-motion respected throughout. */
@@ -29,23 +29,57 @@
     btn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
     nav.addEventListener("click", function (e) {
       if (e.target.tagName === "A") {
         nav.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Open menu");
       }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("open")) {
         nav.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Open menu");
         btn.focus();
       }
     });
   }
 
-  /* ---------- 5c. one system open at a time ---------- */
+  /* ---------- 5c. enlarged plate viewer ---------- */
+
+  var plateView = document.getElementById("plateView");
+  if (plateView && typeof plateView.showModal === "function") {
+    var plateViewImg = document.getElementById("plateViewImg");
+    var plateViewCap = document.getElementById("plateViewCap");
+    var plateClose = plateView.querySelector(".plate-view__close");
+    var plateLinks = Array.prototype.slice.call(document.querySelectorAll(".portrait__plate"));
+
+    plateLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        var fig = link.closest(".portrait");
+        var img = link.querySelector("img");
+        if (!fig || !img) return;
+        e.preventDefault();
+        plateViewImg.src = img.currentSrc || img.src;
+        plateViewImg.alt = img.alt;
+        plateViewCap.innerHTML = fig.querySelector("figcaption").innerHTML;
+        plateView.showModal();
+        if (plateClose) plateClose.focus();
+      });
+    });
+    if (plateClose) {
+      plateClose.addEventListener("click", function () { plateView.close(); });
+    }
+    plateView.addEventListener("click", function (e) {
+      if (e.target === plateView) plateView.close();
+    });
+  }
+
+  /* ---------- 5d. one system open at a time ---------- */
 
   var systems = Array.prototype.slice.call(document.querySelectorAll("details.system"));
   systems.forEach(function (d) {
@@ -308,7 +342,7 @@
         fieldNote.innerHTML = "<strong>" + name + "</strong>" +
           (region ? " · " + region : "") +
           " — documented in research " + '<span class="tag tag--fact">FACT</span>' +
-          " · recorded hours in open corpora: <strong>0</strong> · machine support today: none. " +
+          " · validated Common Voice hours: <strong>0</strong> · production machine support today: none. " +
           "Enters the Atlas by consent in Phase 1 " +
           '<span class="tag tag--target">TARGET</span>';
       }
