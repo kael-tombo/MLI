@@ -112,6 +112,13 @@
     });
   });
 
+  /* ---------- 5c. print the stack ---------- */
+
+  var printBtn = document.getElementById("printBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+
   /* ---------- 1. the hero trace ---------- */
 
   function heroTrace() {

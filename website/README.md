@@ -87,7 +87,8 @@ Keyboard focus enters the dialog and returns to the invoking plate on close.
 The stack is also a paper document. A print stylesheet drops the navigation, rail,
 canvases, and action rows; inverts the night sheets to ink on white; starts every sheet
 on a new page; prints the portrait plates two-up; repeats table headers; and appends
-the URL to every external source link. Use the browser's print dialog or save to PDF.
+the URL to every external source link. Use the browser's print dialog, the
+**Print / save as PDF** control in the footer, or save to PDF from either.
 
 ## Missing sheets
 
