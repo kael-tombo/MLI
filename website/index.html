@@ -22,9 +22,9 @@
 <meta name="twitter:image" content="https://kael-tombo.github.io/MLI/img/og-card.png">
 <meta name="twitter:image:alt" content="Salama. Intelligence should speak your language.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -626,7 +626,7 @@
         <a class="btn btn--solid" href="https://github.com/kael-tombo/MLI">Open the blueprint on GitHub</a>
         <a class="btn btn--ghost" href="https://github.com/kael-tombo/MLI/blob/main/docs/01-vision-and-strategic-charter.md">Start with the charter</a>
       </div>
-      <p class="invite__cta">Linguists, mpikabary, native speakers, and design partners — the door is open from day one. Watch the repository.</p>
+      <p class="invite__cta">Linguists, mpikabary, native speakers, and design partners — the door is open from day one. <a class="inline-link inline-link--ondark" href="https://github.com/kael-tombo/MLI">Watch the repository</a>, or <a class="inline-link inline-link--ondark" href="https://github.com/kael-tombo/MLI/issues">open an issue to introduce yourself</a>.</p>
     </div>
   </div>
 </section>
@@ -646,7 +646,7 @@
     <p class="site-foot__motto-t">love · fatherland · progress — the motto of Madagasikara</p>
     <div class="site-foot__note">
       <p class="site-foot__honest">Nothing on this site is a performance claim, a forecast, or an announcement of customers, partnerships, or data. Facts carry their primary sources; forward-looking figures are labeled targets. If a number has not been measured, it is not presented as one. <span class="tag tag--fact tag--ondark">FACT</span> <span class="tag tag--est tag--ondark">EST</span> <span class="tag tag--target tag--ondark">TARGET</span></p>
-      <p class="site-foot__colophon">Set in Archivo, Instrument Serif, and Space Mono · drawn on a 28-pixel drafting grid · static HTML, CSS, and JavaScript · no trackers, no cookies, no analytics.</p>
+      <p class="site-foot__colophon">Set in self-hosted Archivo, Instrument Serif, and Space Mono · drawn on a 28-pixel drafting grid · static HTML, CSS, and JavaScript · no trackers, no cookies, no analytics.</p>
     </div>
     <div class="site-foot__bottom">
       <p>Rooted in Madagascar. Built with Malagasy speakers. Designed for the future.</p>
@@ -666,6 +666,11 @@
   <button class="plate-view__close" type="button" aria-label="Close enlarged plate">×</button>
   <img id="plateViewImg" src="img/portraits/01-farmer-aloatra.svg" alt="">
   <div class="plate-view__cap" id="plateViewCap"></div>
+  <div class="plate-view__bar">
+    <button class="plate-view__nav" type="button" data-plate-dir="-1" aria-label="Previous plate">← Previous</button>
+    <p class="plate-view__count" id="plateViewCount" aria-live="polite"></p>
+    <button class="plate-view__nav" type="button" data-plate-dir="1" aria-label="Next plate">Next →</button>
+  </div>
 </dialog>
 
 <script src="main.js"></script>

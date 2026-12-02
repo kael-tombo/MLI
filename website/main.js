@@ -56,20 +56,42 @@
     var plateViewCap = document.getElementById("plateViewCap");
     var plateClose = plateView.querySelector(".plate-view__close");
     var plateLinks = Array.prototype.slice.call(document.querySelectorAll(".portrait__plate"));
+    var plateCount = document.getElementById("plateViewCount");
+    var plateNav = Array.prototype.slice.call(plateView.querySelectorAll("[data-plate-dir]"));
+    var plateIndex = 0;
 
-    plateLinks.forEach(function (link) {
+    function showPlate(index) {
+      plateIndex = (index + plateLinks.length) % plateLinks.length;
+      var link = plateLinks[plateIndex];
+      var fig = link.closest(".portrait");
+      var img = link.querySelector("img");
+      if (!fig || !img) return;
+      plateViewImg.src = img.currentSrc || img.src;
+      plateViewImg.alt = img.alt;
+      plateViewCap.innerHTML = fig.querySelector("figcaption").innerHTML;
+      if (plateCount) {
+        plateCount.textContent = String(plateIndex + 1).padStart(2, "0") + " / " + String(plateLinks.length).padStart(2, "0");
+      }
+    }
+
+    plateLinks.forEach(function (link, index) {
       link.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        var fig = link.closest(".portrait");
-        var img = link.querySelector("img");
-        if (!fig || !img) return;
+        if (!link.querySelector("img")) return;
         e.preventDefault();
-        plateViewImg.src = img.currentSrc || img.src;
-        plateViewImg.alt = img.alt;
-        plateViewCap.innerHTML = fig.querySelector("figcaption").innerHTML;
+        showPlate(index);
         plateView.showModal();
         if (plateClose) plateClose.focus();
       });
+    });
+    plateNav.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        showPlate(plateIndex + Number(btn.getAttribute("data-plate-dir")));
+      });
+    });
+    plateView.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { showPlate(plateIndex - 1); }
+      if (e.key === "ArrowRight") { showPlate(plateIndex + 1); }
     });
     if (plateClose) {
       plateClose.addEventListener("click", function () { plateView.close(); });

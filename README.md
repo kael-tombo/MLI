@@ -79,7 +79,9 @@ single page (`index.html`, `styles.css`, `main.js`). Run it with any static serv
 (`python -m http.server 8123 --directory website`), or view it live at
 **https://kael-tombo.github.io/MLI/** — deployed automatically by
 [`.github/workflows/deploy-website.yml`](.github/workflows/deploy-website.yml) on every
-push to `main` that touches `website/**`. Design notes and editing rules are in
+push to `main` that touches `website/**`. The site also ships a branded 404 page, a print
+stylesheet that turns the stack into paper, and self-hosted type so it makes no
+third-party requests. Design notes and editing rules are in
 [`website/README.md`](website/README.md).
 
 ## Current Status

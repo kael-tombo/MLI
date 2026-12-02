@@ -11,8 +11,11 @@ of a language that machines cannot yet hear.
 ```
 website/
 ├── index.html    # cover + nine sheets, no build step
-├── styles.css    # chart paper, drafting grid, ledger & spec-sheet styling
+├── 404.html      # missing-sheet page for GitHub Pages
+├── styles.css    # chart paper, drafting grid, ledger & spec-sheet styling, print rules
+├── fonts.css     # @font-face declarations for the self-hosted type
 ├── main.js       # hero trace, rail recorder, sheet index, variety constellation
+├── fonts/        # Latin woff2 subsets + licence notes
 ├── img/portraits # twelve hand-authored SVG portrait plates (Sheet 03)
 ├── img/og-card.png # 1200×630 social card, rendered from tools/og-card.html
 ├── tools/        # portrait-plate generator and social-card source
@@ -74,9 +77,23 @@ composition and three portrait plates rather than introducing a second visual la
 ## Enlarged plate viewer
 
 Each portrait is a link to its SVG, so it works without JavaScript. With JavaScript, a
-native `<dialog>` opens the plate at a larger size with its caption; Escape, the close
-button, or a backdrop click dismisses it. Keyboard focus enters the dialog and returns to
-the invoking plate on close.
+native `<dialog>` opens the plate at a larger size with its caption; previous/next
+controls and the left/right arrow keys move through the suite, and a plate counter
+reports the position. Escape, the close button, or a backdrop click dismisses it.
+Keyboard focus enters the dialog and returns to the invoking plate on close.
+
+## Print
+
+The stack is also a paper document. A print stylesheet drops the navigation, rail,
+canvases, and action rows; inverts the night sheets to ink on white; starts every sheet
+on a new page; prints the portrait plates two-up; repeats table headers; and appends
+the URL to every external source link. Use the browser's print dialog or save to PDF.
+
+## Missing sheets
+
+`404.html` is the GitHub Pages custom 404. It uses the same drawing-sheet language, and
+its assets are addressed from the site root (`/MLI/…`) so it still styles correctly when
+GitHub serves it from a deep, nonexistent URL.
 
 ## The living margin (desktop ≥ 1080px)
 
@@ -93,7 +110,9 @@ base. It is decorative telemetry (`aria-hidden`); navigation lives in the header
   signal.
 - **Type:** Archivo (structure; `font-stretch` up to 125% for sheet titles), Instrument
   Serif *italic* reserved strictly for the spoken voice (the greeting, the vision
-  utterances, the invitation line), Space Mono for telemetry, sources, and values.
+  utterances, the invitation line), Space Mono for telemetry, sources, and values. The
+  Latin subsets are self-hosted in `fonts/` under the SIL Open Font License, so the page
+  makes no third-party requests and renders offline.
 - **Provenance is structural:** the honesty tags ([FACT]/[EST]/[HYP]/[TBD]/[TARGET])
   are content, not decoration; the evidence ledger carries an audit stamp and links each
   row to its primary source.
@@ -135,4 +154,5 @@ GitHub Actions**.
 Keyboard-focusable throughout, native `<details>` for systems, `aria-live` on the
 constellation field note, reduced-motion support, headings in document order, and
 every figure captioned. Variety buttons expose `aria-pressed`; the plate viewer is a
-native modal `<dialog>` with a labelled close control and focus return.
+native modal `<dialog>` with a labelled close control, previous/next controls, a live
+position counter, and focus return.
