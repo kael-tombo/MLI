@@ -119,9 +119,21 @@
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext("2d");
     var hero = canvas.parentElement;
+    var inner = hero.querySelector(".hero__inner");
+    var facts = hero.querySelector(".hero__facts");
     var w = 0, h = 0, dpr = 1;
     var px = -1e4, pActive = false;
     var running = true;
+    var base = 0, amp = 0;
+
+    /* The trace is a strip beneath the facts, never a line through the prose. */
+    function measure() {
+      var factsBottom = h - 30;
+      if (facts && inner) factsBottom = inner.offsetTop + facts.offsetTop + facts.offsetHeight;
+      var band = Math.max(18, Math.min(64, h - factsBottom - 14));
+      base = Math.min(h - 12, factsBottom + 18 + band * 0.55);
+      amp = band * 0.45;
+    }
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -131,6 +143,7 @@
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      measure();
     }
 
     /* The greeting: one spoken burst, then a calm idle. */
@@ -145,7 +158,6 @@
 
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
-      var base = h * 0.74;
       var env = envelope(t);
       var speak = t >= 0.7 && t < 2.6;
 
@@ -168,7 +180,8 @@
           var dx = x - px;
           boost = 1 + 2.4 * Math.exp(-(dx * dx) / (2 * 110 * 110));
         }
-        var y = base - e * env * boost * h * 0.17;
+        var lift = Math.min(e * env * boost, 1.35) * amp;
+        var y = base - lift;
         pts.push([x, y]);
       }
 
@@ -200,6 +213,9 @@
 
     resize();
     window.addEventListener("resize", function () { resize(); if (reduced) draw(3); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { measure(); if (reduced) draw(3); });
+    }
 
     if (reduced) {
       draw(3);
